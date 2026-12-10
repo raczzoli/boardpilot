@@ -48,7 +48,7 @@ export function StatusBar() {
           <span class="flex-1" />
           <span class="hidden lg:inline">{unitLabel(m.units)}</span>
           <span class="tabular">
-            {m.parts.count.toLocaleString()} parts · {m.pins.count.toLocaleString()} pins · {m.nets.count.toLocaleString()} nets
+            {m.parts.count.toLocaleString('en-US')} parts · {m.pins.count.toLocaleString('en-US')} pins · {m.nets.count.toLocaleString('en-US')} nets
           </span>
           <Badge title="Renderer">{viewer.renderer?.kind === 'webgl2' ? 'WebGL2' : 'Canvas 2D'}</Badge>
           <span class="tabular w-[64px] text-right hidden md:inline" title="Average frame time (CPU)">

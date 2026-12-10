@@ -14,6 +14,8 @@ let window;
 let db;
 let scanGeneration = 0;
 app.setName('BoardPilot');
+// Product language stays English even when Windows uses another locale.
+app.commandLine.appendSwitch('lang', 'en-US');
 // The display name changed; keep the existing profile, SQLite and Chromium storage.
 // R89_DATA_DIR remains available for portable installations and isolated release QA.
 app.setPath('userData', process.env.R89_DATA_DIR ? path.resolve(process.env.R89_DATA_DIR) : path.join(app.getPath('appData'), 'R89 BoardView'));

@@ -1,117 +1,131 @@
 # BoardPilot
 
-Aplicație desktop locală pentru reparații electronice: boardview, schemă PDF,
-căutare de piese și neturi, conexiuni și măsurători. Windows x64 este platforma
-verificată. Motorul și interfața sunt portabile; macOS/Linux necesită build și QA
-pe platformele respective.
+An offline desktop workspace for electronics repair: boardviews, linked PDF
+schematics, component and net search, connections, notes, and measurements.
+Windows x64 is the validated platform. The engine and interface are portable;
+macOS and Linux still require platform-specific builds and testing.
 
-## Pornire
+## Download and run
 
-- Installer Windows: [BoardPilot-0.1.10-x64.exe](https://github.com/raczzoli/boardpilot/releases/download/v0.1.10/BoardPilot-0.1.10-x64.exe).
-- Arhivă Windows: [BoardPilot-0.1.10-x64.zip](https://github.com/raczzoli/boardpilot/releases/download/v0.1.10/BoardPilot-0.1.10-x64.zip).
-- Pentru dezvoltare: Node.js 24 LTS, `npm ci`, `npm run setup:electron`, apoi `npm run desktop`.
-- Pentru instalator și arhivă: `npm run package:win`.
+- Windows installer: [BoardPilot-0.1.11-x64.exe](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.exe).
+- Windows ZIP archive: [BoardPilot-0.1.11-x64.zip](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.zip).
+- Release notes and checksums: [Latest release](https://github.com/raczzoli/boardpilot/releases/latest).
+- Development: install Node.js 24 LTS, run `npm ci`, `npm run setup:electron`, then `npm run desktop`.
+- Build the Windows installer and ZIP: `npm run package:win`.
 
-Dezarhivează ZIP-ul integral într-un folder și pornește `BoardPilot.exe`;
-fișierele extrase trebuie păstrate împreună. Aplicația nu are nevoie de
-un cont sau de conexiune la internet. Instalarea dependențelor și prima împachetare
-necesită internet. Build-urile locale nu sunt semnate digital.
+Extract the entire ZIP into one folder and run `BoardPilot.exe`. Keep all extracted
+files together. The application does not require an account or internet access.
+Installing dependencies and packaging for the first time require internet access.
+Windows installers are not digitally signed.
 
-BoardPilot este noul nume al R89 BoardView, începând cu versiunea 0.1.7.
-Identitatea instalării și profilul existent sunt păstrate: setările, notițele,
-cheile salvate și asocierile PDF nu necesită transfer manual. Pe Windows,
-directorul de date rămâne `%APPDATA%\R89 BoardView`.
+The application, installer, documentation, and release notes are in English.
 
-Iconița aprobată — B alb pe negru, cu un accent portocaliu — este în
-`src/app/brand-mark.svg`. `npm run icons` generează
-PNG-ul și ICO-ul cu rezoluții de la 16 la 256 px; împachetarea le regenerează automat.
+BoardPilot is the new name for R89 BoardView, starting with version 0.1.7.
+The installation identity and existing profile are preserved: settings, notes,
+saved keys, and PDF associations do not need to be transferred manually. On
+Windows, the data directory remains `%APPDATA%\R89 BoardView`.
 
-## Utilizare
+The app icon, a white B on black with an orange accent, is defined in
+`src/app/brand-mark.svg`. `npm run icons` generates the PNG and the ICO frames
+from 16 to 256 px. Packaging regenerates these assets automatically.
 
-1. **Browse files**, **Open boardview or schematic** sau `Ctrl+O` permit selectarea
-   unui boardview și a unui PDF împreună, cu `Ctrl`/`Shift`. Poți deschide și un singur
-   fișier sau folosi drag & drop. Pentru un set ASC, selectorul desktop completează
-   automat fișierele asociate din același folder, fără duplicate.
-2. **Link PDF** sau drag & drop pentru a deschide schema alături de placă.
-   Bara dintre placă și schemă se redimensionează cu mouse-ul sau cu săgețile.
-3. Caută o piesă în panoul din stânga sau selectează un pin. Inspectorul arată
-   pinii, neturile și conexiunile; schema caută automat referința sau netul.
-4. Click pe o referință recunoscută în PDF pentru a selecta piesa/netul pe placă.
-   Dacă există mai multe apariții, folosește lista **Schematic occurrences**.
-5. **Library** → **Add folder** pentru biblioteca locală. **Part finder** →
-   **Index schematics** pentru a căuta aceeași referință în toate schemele.
-6. **Notes & measurements** salvează notițe, tensiune, rezistență și mod diodă
-   pentru selecția curentă. **Export notes** creează o copie portabilă JSON.
+## Using BoardPilot
 
-Implicit este afișată doar fața selectată (**Show only this side**). Tasta `G`
-comută afișarea feței opuse, iar alegerea se salvează.
+1. Use **Browse files**, **Open boardview or schematic**, or `Ctrl+O` to select a
+   boardview and PDF together with `Ctrl`/`Shift`. You can also open a single file
+   or drag and drop files. For an ASC set, the desktop picker automatically adds
+   companion files from the same folder without duplicates.
+2. Use **Link PDF** or drag and drop a schematic to open it beside the board.
+   Resize the divider with the mouse or arrow keys.
+3. Search for a component in the left panel or select a pin. The inspector shows
+   pins, nets, and connections; the schematic automatically searches for the
+   selected reference or net.
+4. Click a recognized reference in the PDF to select its component or net on the
+   board. Use **Schematic occurrences** when there are multiple matches.
+5. Open **Library → Add folder** to add a local library. Use **Part finder →
+   Index schematics** to search for the same reference across your schematics.
+6. **Notes & measurements** saves repair notes, voltage, resistance, and diode
+   readings for the current selection. **Export notes** creates a portable JSON
+   backup.
 
-**Both sides** afișează simultan cele două fețe. **Common nets** găsește neturile
-comune între două sau mai multe componente. Inspectorul unui net poate urmări
-conexiunile prin componente serie; traseul identificat poate fi evidențiat pe placă.
-Există zoom/pan/rotire/oglindire, minimap, măsurarea distanțelor, grupuri colorate,
-izolare, tabele, export CSV/JSON, capturi și rapoarte HTML imprimabile.
+Only the selected side is visible by default (**Show only this side**). Press `G`
+to toggle the opposite side; the preference is saved.
 
-Aplicația pornește cu zona de boardview pe toată lățimea. Deschiderea unei plăci
-nu deschide automat PDF-ul salvat anterior. Trage și schema peste fereastră sau
-folosește **Link PDF** pentru split; **Board + schematic** redeschide explicit
-schema asociată. Poți selecta sau trage ambele fișiere simultan, ori PDF-ul înaintea
-plăcii. Asocierea unei scheme alese din selector se păstrează după repornire.
+**Both sides** displays both faces at once. **Common nets** finds nets shared by
+two or more components. The net inspector can follow connections through series
+components and highlight the resulting path. Other tools include zoom, pan,
+rotation, mirroring, a minimap, distance measurement, colored groups, isolation,
+tables, CSV/JSON export, screenshots, and printable HTML reports.
 
-La click pe un pad sau via apar automat linii continue, fine și translucide către
-punctele de pe același net, inclusiv de pe cealaltă față. Grosimea rămâne constantă
-la zoom. Pentru **GND**, punctele conexe sunt doar colorate, fără linii.
-**Layers & display → Connections on pad click** dezactivează liniile automate;
-`Esc` anulează selecția. Liniile indică conectivitatea, nu traseul fizic de cupru.
+The application starts with a full-width boardview. Opening a board does not
+automatically reopen its saved PDF. Drop the schematic into the window or use
+**Link PDF** for a split view; **Board + schematic** explicitly reopens an
+associated schematic. You can select or drop both files together, or open the
+PDF first. Associations created through the file picker survive application
+restarts.
 
-Pinii se selectează pe întreaga suprafață a padului, cu o toleranță de 4 pixeli
-în exterior, constantă la zoom. Sunt incluse colțurile padurilor rotite; la pini
-apropiați, selecția urmărește padul de sub cursor sau cel mai apropiat contur.
+Clicking a pad or via automatically draws thin, continuous, translucent lines
+to points on the same net, including points on the opposite side. Line width
+stays constant while zooming. For **GND**, connected points are colored without
+connection lines. Disable automatic lines in **Layers & display → Connections on
+pad click**. Press `Esc` to clear the selection. These lines show electrical
+connectivity, not physical copper routing.
 
-Selecția unei piese accentuează conturul și eticheta, păstrând culorile pinilor.
-Chenarele au margini compacte calculate din paduri și rotația lor; geometria
-originală rămâne în model. Via-urile obișnuite apar treptat la zoom și sunt
-translucide. Via-ul selectat rămâne vizibil; selecția GND nu mărește toate via-urile.
+Pins can be selected across the entire pad surface, with a four-pixel tolerance
+outside the pad that stays constant while zooming. This includes rotated pad
+corners. For nearby pins, selection follows the pad under the cursor or the
+nearest outline.
 
-Scurtături uzuale: `Ctrl+O` deschidere, `Ctrl+F` căutare pe placă, `M` măsurare,
-`Esc` închidere dialog/anulare selecție. Lista completă este în **Help & shortcuts**.
+Selecting a component emphasizes its outline and label while preserving pin
+colors. Compact component bounds are calculated from pad geometry and rotation;
+the original geometry remains in the model. Ordinary vias appear gradually as
+you zoom in and remain translucent. A selected via stays visible; selecting GND
+does not enlarge every via.
 
-PDF-ul se derulează continuu, cu paginile una sub alta. Fiecare pagină își păstrează
-orientarea din fișier, inclusiv în documente cu pagini landscape și portrait.
-Numărul paginii urmărește zona vizibilă; poți sări direct la o pagină sau la o
-apariție găsită. Rotația manuală se adaugă peste orientarea originală și se resetează
-la deschiderea altui PDF. Paginile se randează la nevoie, cu un cache limitat.
+Common shortcuts: `Ctrl+O` to open files, `Ctrl+F` to search the board, `M` to
+measure, and `Esc` to close a dialog or clear a selection. The complete list is
+available in **Help & shortcuts**.
 
-## Date locale și confidențialitate
+PDF pages scroll continuously in a vertical stack. Each page keeps its native
+orientation, including documents with mixed landscape and portrait pages. The
+page number follows the visible area; you can jump to a page or a search match.
+Manual rotation is added to the native rotation and resets when another PDF is
+opened. Pages render on demand with a bounded cache.
 
-Schemele și boardview-urile sunt citite, fără modificarea fișierelor originale.
-Setările sunt locale. Asocierea cu PDF-ul, notițele, biblioteca și indexul de text
-se păstrează în SQLite în directorul Electron `userData` al aplicației. Nu există
-telemetrie sau încărcare de fișiere. Procesul de afișare este izolat și accesul la
-fișiere trece prin operații desktop restrânse.
+## Local data and privacy
 
-Identitatea unei plăci folosește SHA-256 al conținutului; redenumirea unui fișier
-individual nu pierde notițele. Importul notițelor pentru altă placă este respins.
-Exportă notițele înainte de mutarea pe alt calculator. Un PDF mutat trebuie asociat
-din nou. Pentru backup complet, copiază directorul `userData` cu aplicația închisă.
+Schematics and boardviews are read without modifying the original files.
+Settings stay local. PDF associations, notes, the library, and the text index
+are stored in SQLite in the application's Electron `userData` directory. There
+is no telemetry or file upload. The renderer is sandboxed, and file access goes
+through restricted desktop operations.
 
-## Compatibilitate și starea livrării
+A board's identity uses a SHA-256 hash of its content, so renaming an individual
+file does not lose its notes. Importing notes for a different board is rejected.
+Export notes before moving to another computer. A moved PDF must be linked
+again. For a complete backup, copy the `userData` directory while the application
+is closed.
 
-Acesta este un produs funcțional în validare, versiunea 0.1.10. **Nu este încă o
-declarație de paritate completă cu FlexBV Pro sau de certificare pentru producție.**
-Rezultatele și limitele concrete sunt în [docs/VALIDATION.md](docs/VALIDATION.md).
-Reperul convenit este **FlexBV Pro 5**. Matricea importatoarelor originale este [FORMAT_MATRIX.md](FORMAT_MATRIX.md);
-extensiile suplimentare sunt documentate în fișierul de validare.
+## Compatibility and release status
 
-Fișierele ASUS FZ și XZZ PCB care folosesc cheile publicate se deschid automat.
-Pentru alte chei FZ/XZZ și pentru CAE, cheia se introduce în **Settings → Decryption keys**;
-o cheie introdusă manual are prioritate. PDF-urile protejate cer parola în aplicație.
-O schemă din bibliotecă deblocată manual intră apoi în indexul local de text;
-parola nu este salvată în baza de date.
-PDF-urile scanate fără strat de text se pot vizualiza, dar navigarea automată
-necesită un strat OCR. Extensia unui fișier nu garantează suportul variantei sale.
+Version 0.1.11 is a working product undergoing validation. **Full parity with
+FlexBV Pro and production readiness have not been established.** Detailed
+results and limitations are recorded in [docs/VALIDATION.md](docs/VALIDATION.md).
+The functional reference is **FlexBV Pro 5**. The original importer matrix is in
+[FORMAT_MATRIX.md](FORMAT_MATRIX.md); additional importers are documented in the
+validation notes.
 
-## Verificare
+ASUS FZ and XZZ PCB files using published keys open automatically. For other
+FZ/XZZ keys and for CAE, enter a key in **Settings → Decryption keys**; a manually
+entered key takes precedence. Protected PDFs prompt for a password. A library
+schematic unlocked manually can then enter the local text index; its password
+is not stored in the database.
+
+Scanned PDFs without a text layer can be viewed, but automatic navigation
+requires OCR text. A file extension does not guarantee support for every
+variant of that format.
+
+## Validation
 
 ```powershell
 npm run typecheck
@@ -119,21 +133,27 @@ npm run lint
 npm test
 npm run build
 npm run test:desktop
-npm run test:corpus -- "C:\r89-repairs\schematics\laptop"
-$env:R89_CORPUS = 'C:\r89-repairs\schematics\laptop'
+```
+
+Optional checks against your own local library:
+
+```powershell
+npm run test:corpus -- "C:\path\to\schematics"
+$env:R89_CORPUS = 'C:\path\to\schematics'
 npm run test:desktop
 ```
 
-Testele fără `R89_CORPUS` folosesc numai fixture-urile publice licențiate.
-Biblioteca privată, rapoartele locale și cheile sunt excluse prin `.gitignore`.
+Tests run without `R89_CORPUS` use licensed public fixtures. Private libraries,
+local reports, and user key files are excluded through `.gitignore`.
 
-## Proveniență și licențe
+## Origins and licenses
 
-Motorul pornește din BoardLoupe (MIT); importatoarele suplimentare selectate provin
-din TRACE Boardviewer (MIT). Shell-ul desktop, SQLite, biblioteca, integrarea PDF
-și spațiul de reparație sunt dezvoltate în acest proiect. FlexBV este reper
-funcțional; nu este o dependență de cod.
+The engine is based on BoardLoupe (MIT); selected additional importers come from
+TRACE Boardviewer (MIT). The desktop shell, SQLite storage, library, PDF
+integration, and repair workspace are developed in this project. FlexBV is a
+functional reference, not a code dependency.
 
-Vezi [docs/UPSTREAM.md](docs/UPSTREAM.md), [LICENSE](LICENSE) și
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Nu sunt incluse scheme private,
-executabile proprietare de referință sau chei de decriptare ale producătorilor.
+See [docs/UPSTREAM.md](docs/UPSTREAM.md), [LICENSE](LICENSE), and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Private schematics, proprietary
+reference executables, and private manufacturer decryption keys are not
+included.

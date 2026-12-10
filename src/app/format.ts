@@ -31,5 +31,5 @@ export function formatBytes(n: number): string {
 }
 
 export function plural(n: number, w: string) {
-  return `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+  return `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
 }

@@ -410,11 +410,11 @@ function InfoPanel() {
       </dl>
       <SectionTitle>Contents</SectionTitle>
       <dl>
-        <Field label="Parts">{m.parts.count.toLocaleString()}</Field>
-        <Field label="Pins">{m.pins.count.toLocaleString()}</Field>
-        <Field label="Nets">{m.nets.count.toLocaleString()}</Field>
-        {m.vias.count > 0 && <Field label="Vias / holes">{m.vias.count.toLocaleString()}</Field>}
-        {m.traces.count > 0 && <Field label="Copper segs">{m.traces.count.toLocaleString()}</Field>}
+        <Field label="Parts">{m.parts.count.toLocaleString('en-US')}</Field>
+        <Field label="Pins">{m.pins.count.toLocaleString('en-US')}</Field>
+        <Field label="Nets">{m.nets.count.toLocaleString('en-US')}</Field>
+        {m.vias.count > 0 && <Field label="Vias / holes">{m.vias.count.toLocaleString('en-US')}</Field>}
+        {m.traces.count > 0 && <Field label="Copper segs">{m.traces.count.toLocaleString('en-US')}</Field>}
         {m.layers.length > 0 && <Field label="Layers">{m.layers.map((l) => l.name).join(', ')}</Field>}
       </dl>
       <SectionTitle>Capabilities</SectionTitle>

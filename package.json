@@ -1,6 +1,6 @@
 {
   "name": "boardpilot",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "private": true,
   "description": "Offline desktop boardview and linked PDF schematic workspace for electronics repair.",
   "author": "R89 Repairs and contributors",

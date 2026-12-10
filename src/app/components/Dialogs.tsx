@@ -134,7 +134,7 @@ export function TablesDialog() {
             onInput={(e) => setQ((e.target as HTMLInputElement).value)}
             class="h-8 w-56 px-2.5 rounded-md bg-panel2 border border-line2 text-[13px] outline-none focus:border-accent"
           />
-          <span class="text-[12px] text-faint tabular">{rows.length.toLocaleString()} rows</span>
+          <span class="text-[12px] text-faint tabular">{rows.length.toLocaleString('en-US')} rows</span>
           <span class="flex-1" />
           <Button onClick={exportCsv} title="Export the filtered table as CSV">
             <Download size={14} /> CSV

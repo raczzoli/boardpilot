@@ -19,6 +19,7 @@ win:
     - zip
   artifactName: BoardPilot-${version}-${arch}.${ext}
 nsis:
+  multiLanguageInstaller: false
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

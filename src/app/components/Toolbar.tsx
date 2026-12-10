@@ -210,7 +210,7 @@ function FileMenu() {
               >
                 <span class={cx('text-[12.5px] truncate w-full', board?.id === r.id && 'text-accent font-medium')}>{r.name}</span>
                 <span class="text-[11px] text-faint truncate w-full">
-                  {r.format} · {r.parts.toLocaleString()} parts · {r.pins.toLocaleString()} pins
+                  {r.format} · {r.parts.toLocaleString('en-US')} parts · {r.pins.toLocaleString('en-US')} pins
                 </span>
               </button>
               <button

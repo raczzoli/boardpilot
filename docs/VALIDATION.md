@@ -1,6 +1,28 @@
 # Validation and release scope
 
-Validation date: 2026-12-10. Target: Windows x64. Current version: 0.1.10. Accepted functional reference: FlexBV Pro 5.
+Validation date: 2026-12-10. Target: Windows x64. Current version: 0.1.11. Accepted functional reference: FlexBV Pro 5.
+
+## 0.1.11: English product language
+
+- The README and public release notes are in English. Repository instructions
+  establish English as the language for product UI, documentation, and releases.
+- Electron explicitly uses `en-US`. Application counts and repair-note timestamps
+  use English formatting, and the Windows installer and uninstaller include
+  English as their only installation language.
+- Source inspection covered 119 application files and 10,791 string/text nodes;
+  no Romanian product text was found. Fourteen screens and dialogs were inspected
+  in the packaged executable, including settings, help, library, reports, repair
+  notes, and invalid-file errors.
+- A packaged launch with `--lang=ro-RO` retained an English application and
+  renderer locale. A separate Romanian formatting override confirmed English
+  board counts and repair-note timestamps. No renderer errors occurred.
+- TypeScript, ESLint, the production build, and Windows packaging passed.
+  All 341 unit/format tests and 17 packaged desktop checks passed; four unit
+  checks and six desktop checks requiring external fixtures or private files
+  were skipped. The desktop suite includes profile retention across an upgrade.
+
+Release files are in `release/0.1.11/`, named `BoardPilot-0.1.11-x64.exe` and
+`BoardPilot-0.1.11-x64.zip`, with checksums in `SHA256SUMS.txt`.
 
 ## 0.1.10: automatic XZZ opening
 
