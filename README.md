@@ -7,12 +7,13 @@ pe platformele respective.
 
 ## Pornire
 
-- Installer Windows: `release/0.1.10/BoardPilot-0.1.10-x64.exe`.
-- Executabil actualizat: `release/0.1.10/win-unpacked/BoardPilot.exe`.
+- Installer Windows: [BoardPilot-0.1.10-x64.exe](https://github.com/raczzoli/boardpilot/releases/download/v0.1.10/BoardPilot-0.1.10-x64.exe).
+- Arhivă Windows: [BoardPilot-0.1.10-x64.zip](https://github.com/raczzoli/boardpilot/releases/download/v0.1.10/BoardPilot-0.1.10-x64.zip).
 - Pentru dezvoltare: Node.js 24 LTS, `npm ci`, `npm run setup:electron`, apoi `npm run desktop`.
 - Pentru instalator și arhivă: `npm run package:win`.
 
-Fișierele din `win-unpacked` trebuie păstrate împreună. Aplicația nu are nevoie de
+Dezarhivează ZIP-ul integral într-un folder și pornește `BoardPilot.exe`;
+fișierele extrase trebuie păstrate împreună. Aplicația nu are nevoie de
 un cont sau de conexiune la internet. Instalarea dependențelor și prima împachetare
 necesită internet. Build-urile locale nu sunt semnate digital.
 

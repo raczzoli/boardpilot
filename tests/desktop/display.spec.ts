@@ -2,7 +2,7 @@ import { test, expect, _electron as electron, type Page } from '@playwright/test
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { simpleSchematic as schematic } from './fixtures';
+import { desktopPage, simpleSchematic as schematic } from './fixtures';
 
 const boardText = `(kicad_pcb (version 20221018) (generator pcbnew)
   (layers (0 "F.Cu" signal) (31 "B.Cu" signal)) (net 1 "GND") (net 2 "SIGNAL")
@@ -46,11 +46,11 @@ for (const fallback of [false, true]) test(`component selection, ground and via 
   const launch = () => electron.launch({ ...(process.env.R89_EXECUTABLE ? { executablePath: process.env.R89_EXECUTABLE, args: [] } : { args: ['.'] }), env });
   let app = await launch();
   try {
-    let page = await app.firstWindow();
+    let page = await desktopPage(app);
     await expect(page.getByTestId('dropzone')).toContainText('boardview or PDF');
     await expect(page.getByTestId('schematic-panel')).toHaveCount(0);
     await page.evaluate((fallback) => localStorage.setItem('boardloupe.prefs.v1', JSON.stringify({ forceCanvas2d: fallback })), fallback);
-    await app.close(); app = await launch(); page = await app.firstWindow();
+    await app.close(); app = await launch(); page = await desktopPage(app);
     const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
     await expect(page.getByTestId('dropzone')).toBeVisible();
     await drop(page, [{ name: 'display.kicad_pcb', text: boardText }]);
@@ -117,7 +117,7 @@ for (const fallback of [false, true]) test(`component selection, ground and via 
       await app.evaluate(({ dialog }, file) => { const original = dialog.showOpenDialog; dialog.showOpenDialog = (async () => { dialog.showOpenDialog = original; return { canceled: false, filePaths: [file] }; }) as typeof dialog.showOpenDialog; }, pdfPath);
       await page.getByRole('button', { name: 'Link PDF', exact: true }).click();
       await expect(page.locator('.r89-pdf-status')).toContainText('1 page indexed');
-      await app.close(); app = await launch(); page = await app.firstWindow();
+      await app.close(); app = await launch(); page = await desktopPage(app);
       await expect(page.getByTestId('schematic-panel')).toHaveCount(0);
       await expect(page.getByTestId('dropzone')).toBeVisible();
       await drop(page, [{ name: 'display.kicad_pcb', text: boardText }]);
@@ -131,7 +131,7 @@ for (const fallback of [false, true]) test(`component selection, ground and via 
       await drop(page, [{ name: 'display.kicad_pcb', text: boardText }, { name: 'display.pdf', text: schematic() }]);
       await expect(page.locator('.r89-pdf-status')).toContainText('1 page indexed');
       // The reverse order works too: opening the first board keeps an explicitly opened PDF.
-      await app.close(); app = await launch(); page = await app.firstWindow();
+      await app.close(); app = await launch(); page = await desktopPage(app);
       await expect(page.getByTestId('dropzone')).toBeVisible();
       await drop(page, [{ name: 'display.pdf', text: schematic() }]);
       await expect(page.locator('.r89-pdf-status')).toContainText('1 page indexed');

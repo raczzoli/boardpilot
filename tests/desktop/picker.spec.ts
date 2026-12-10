@@ -1,11 +1,11 @@
 import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, realpath, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { OpenDialogOptions } from 'electron';
 import type { AppState } from '../../src/app/store';
 import type { WorkbenchState } from '../../src/workbench/state';
-import { simpleSchematic } from './fixtures';
+import { desktopPage, simpleSchematic } from './fixtures';
 
 const boardPath = path.resolve('fixtures/real/glasgow/glasgow-kicad-boardview.brd');
 let app: ElectronApplication, page: Page, pdfPath: string, env: Record<string, string>;
@@ -15,13 +15,14 @@ type PickerGlobal = typeof globalThis & { r89PickerOptions?: OpenDialogOptions }
 async function launch() {
   const executablePath = process.env.R89_EXECUTABLE;
   app = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env });
-  page = await app.firstWindow();
+  page = await desktopPage(app);
   page.on('pageerror', (e) => errors.push(e.message));
   await expect(page.getByTestId('dropzone')).toBeVisible();
 }
 test.beforeEach(async () => {
   errors.length = 0;
-  const data = await mkdtemp(path.join(os.tmpdir(), 'r89-picker-'));
+  // Electron resolves Windows short paths before persisting selected files.
+  const data = await realpath(await mkdtemp(path.join(os.tmpdir(), 'r89-picker-')));
   pdfPath = path.join(data, 'schematic.PDF');
   await writeFile(pdfPath, simpleSchematic());
   env = { ...Object.fromEntries(Object.entries(process.env).filter((e): e is [string, string] => typeof e[1] === 'string')), R89_TEST: '1', R89_DATA_DIR: data };

@@ -2,6 +2,7 @@ import { test, expect, _electron as electron, type ElectronApplication, type Pag
 import { mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { desktopPage } from './fixtures';
 
 /** Original fixture: upright text/corner colours with mixed native /Rotate values. */
 function schematic(count = 24) {
@@ -39,7 +40,7 @@ test.beforeEach(async () => {
   delete env.ELECTRON_RUN_AS_NODE;
   const executablePath = process.env.R89_EXECUTABLE;
   app = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env });
-  page = await app.firstWindow();
+  page = await desktopPage(app);
   page.on('pageerror', (e) => errors.push(e.message));
   await expect(page.getByTestId('dropzone')).toBeVisible();
 });
@@ -99,9 +100,11 @@ test('native rotation, portrait/landscape, text alignment and manual rotation re
         const pixels = ctx.getImageData(x, y, Math.ceil(text.width * canvas.width / r.width), Math.ceil(text.height * canvas.height / r.height)).data;
         let ink = 0;
         for (let i = 0; i < pixels.length; i += 4) if (pixels[i] < 100 && pixels[i + 1] < 100 && pixels[i + 2] < 100) ink++;
-        return { ratio: r.width / r.height, textRatio: text.width / text.height, red: pixel(20 / w, 20 / h), blue: pixel(1 - 20 / w, 1 - 20 / h), stamp: pixel(255 / w, 95 / h), ink };
+        return { width: r.width, height: r.height, textRatio: text.width / text.height, red: pixel(20 / w, 20 / h), blue: pixel(1 - 20 / w, 1 - 20 / h), stamp: pixel(255 / w, 95 / h), ink };
       });
-      expect(sample.ratio).toBeCloseTo(n === 3 ? 360 / 600 : 600 / 360, 2);
+      const ratio = n === 3 ? 360 / 600 : 600 / 360;
+      // Each rendered dimension may round by one CSS pixel at fit-to-width scale.
+      expect(Math.abs(sample.width - sample.height * ratio)).toBeLessThanOrEqual(1 + ratio);
       expect(sample.textRatio).toBeGreaterThan(2);
       expect(sample.red).toEqual([255, 0, 0]); expect(sample.blue).toEqual([0, 0, 255]);
       if (n === 1) expect(sample.stamp).toEqual([0, 255, 0]);

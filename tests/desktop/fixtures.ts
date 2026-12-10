@@ -1,3 +1,12 @@
+import type { ElectronApplication } from '@playwright/test';
+
+/** Keep desktop layouts independent of the host monitor's size and DPI. */
+export async function desktopPage(app: ElectronApplication) {
+  const page = await app.firstWindow();
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  return page;
+}
+
 /** Original one-page schematic with a searchable component reference. */
 export function simpleSchematic() {
   const content = 'BT /F1 20 Tf 40 100 Td (U1) Tj ET';
