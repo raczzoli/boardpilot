@@ -1,0 +1,36 @@
+# Keep the installation identity so existing R89 BoardView installs upgrade.
+appId: ro.r89.boardview
+productName: BoardPilot
+directories:
+  output: release
+files:
+  - dist/**/*
+  - desktop/**/*
+  - package.json
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - LICENSES/**/*
+  - '!node_modules/**/*'
+asar: true
+win:
+  icon: assets/icon.ico
+  target:
+    - nsis
+    - zip
+  artifactName: BoardPilot-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: BoardPilot
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+mac:
+  target: dmg
+  category: public.app-category.developer-tools
+linux:
+  icon: assets/icon.png
+  target: AppImage
+  category: Electronics

@@ -1,0 +1,1 @@
+export const PUBLISHER_LOGO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="105" height="22" viewBox="0 0 105 22"><text x="0" y="17" fill="#e8b04a" font-family="Arial,sans-serif" font-size="18" font-weight="700">R89</text><text x="41" y="16" fill="#98a3b3" font-family="Arial,sans-serif" font-size="11">REPAIRS</text></svg>')}`;

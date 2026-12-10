@@ -1,0 +1,8 @@
+[
+  {
+    "id": "3506f0f7",
+    "kind": "valid",
+    "name": "x.epcb",
+    "text": "[\"DOCTYPE\",\"PCB\",\"1.8\"]\n[\"HEAD\",{\"editorVersion\":\"2.2.47.7\"}]\n[\"LAYER\",1,\"TOP\",\"TOP layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",2,\"BOTTOM\",\"BOTTOM layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",3,\"TOP_SILK\",\"TOP_SILK layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",4,\"BOT_SILK\",\"BOT_SILK layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",9,\"TOP_ASSEMBLY\",\"TOP_ASSEMBLY layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",10,\"BOT_ASSEMBLY\",\"BOT_ASSEMBLY layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",11,\"OUTLINE\",\"OUTLINE layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",12,\"MULTI\",\"MULTI layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LAYER\",13,\"DOCUMENT\",\"DOCUMENT layer\",3,\"#ff0000\",1,\"#7f0000\",0.5]\n[\"LINE\",\"o1\",0,\"\",11,0,0,2000,0,10,0]\n[\"LINE\",\"o2\",0,\"\",11,2000,0,2000,1000,10,0]\n[\"LINE\",\"o3\",0,\"\",11,2000,1000,0,1000,10,0]\n[\"LINE\",\"o4\",0,\"\",11,0,1000,0,0,10,0]\n[\"COMPONENT\",\"a\",0,1,500,500,0,{},0,null]\n[\"ATTR\",\"aa0\",0,\"a\",3,null,null,\"Footprint\",\"11111111111111111111111111111111\",0,0,\"default\",45,6,0,0,3,0,0,0,0,0]\n[\"ATTR\",\"aa1\",0,\"a\",3,null,null,\"Designator\",\"U1\",0,0,\"default\",45,6,0,0,3,0,0,0,0,0]\n[\"PAD_NET\",\"a\",\"1\",\"A\",\"e1\"]\n[\"PAD_NET\",\"a\",\"2\",\"B\",\"e2\"]\n[\"FONT\", this is not json]\n[\"RULE\", {\"x\": 1}]"
+  }
+]

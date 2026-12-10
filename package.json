@@ -1,0 +1,60 @@
+{
+  "name": "boardpilot",
+  "version": "0.1.10",
+  "private": true,
+  "description": "Offline desktop boardview and linked PDF schematic workspace for electronics repair.",
+  "author": "R89 Repairs and contributors",
+  "main": "desktop/main.mjs",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup:electron": "node node_modules/electron/install.js",
+    "icons": "node tools/build-icons.mjs",
+    "dev": "vite",
+    "build": "vite build && node tools/copy-pdf-assets.mjs",
+    "start": "node tools/launch.mjs",
+    "desktop": "npm run build && node tools/launch.mjs",
+    "package:win": "npm run icons && npm run build && electron-builder --win nsis zip --x64 --publish never",
+    "package:dir": "npm run icons && npm run build && electron-builder --dir --publish never",
+    "test:desktop": "playwright test -c playwright.desktop.config.ts",
+    "test:corpus": "tsx tools/check-corpus.ts",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:formats": "vitest run tests/formats",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "bench": "tsx tools/bench.ts",
+    "fixtures": "tsx tools/gen-fixtures.ts",
+    "goldens": "tsx tools/gen-goldens.ts"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.12.1",
+    "fflate": "0.8.3",
+    "flatbush": "4.6.2",
+    "lucide-preact": "1.53.0",
+    "pdfjs-dist": "6.5.438",
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.0",
+    "@preact/preset-vite": "2.10.6",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.19.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.13.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.3.4",
+    "vitest": "5.0.3"
+  },
+  "overrides": {
+    "tar": "8.1.7"
+  }
+}
