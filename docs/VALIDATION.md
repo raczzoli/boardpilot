@@ -2,6 +2,27 @@
 
 Validation date: 2026-12-10. Target: Windows x64. Current version: 0.1.11. Accepted functional reference: FlexBV Pro 5.
 
+## Linux x64 packages: December 11, 2026
+
+- Native DEB packages target Ubuntu 24.04 and 26.04 LTS; native RPM packages
+  target Fedora 45. Package dependencies, icons, desktop launchers, and Ubuntu's
+  application-specific AppArmor profile are included.
+- The [Linux workflow](https://github.com/raczzoli/boardpilot/actions/runs/48848098451)
+  passed 341 unit/format tests and all 16 applicable desktop tests on each target.
+  Four external-fixture unit checks and seven private-corpus or previous-Windows
+  desktop checks per target were skipped.
+- The installed applications were tested with Chromium's sandbox enabled.
+  Xvfb and software WebGL exercise both WebGL2 and Canvas2D; these test settings
+  are not applied to the installed application's launcher. Repair notes,
+  measurements, and linked PDFs survive a restart.
+- Installation, launcher validation, and removal succeeded on both Ubuntu
+  runners and in the Fedora 45 container. The downloaded packages matched
+  their SHA-256 checksums. Windows CI also passed.
+- Fedora testing uses a container on an Ubuntu host. Native Fedora kernel and
+  SELinux behavior, GNOME/KDE integration, Wayland, and physical GPU drivers
+  still require desktop validation. See [LINUX.md](LINUX.md) for downloads,
+  installation commands, build instructions, and the complete validation scope.
+
 ## 0.1.11: English product language
 
 - The README and public release notes are in English. Repository instructions

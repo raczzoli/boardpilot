@@ -2,9 +2,10 @@
 
 An offline desktop workspace for electronics repair: boardviews, linked PDF
 schematics, component and net search, connections, notes, and measurements.
-Windows x64 is the validated platform. Linux x64 packages target Ubuntu 24.04
-and 26.04 LTS (`.deb`) and Fedora 45 (`.rpm`); see [Linux installation and
-validation](docs/LINUX.md). macOS remains unvalidated.
+Windows x64 is the primary validated platform. Linux x64 packages have passed
+automated installation and desktop checks on Ubuntu 24.04 and 26.04 LTS (`.deb`)
+and in a Fedora 45 container (`.rpm`); see [Linux installation and validation](docs/LINUX.md).
+macOS remains unvalidated.
 
 ![BoardPilot showing the Glasgow board with U1 selected, component search results, and the pin inspector](docs/screenshots/board-overview.png)
 
@@ -12,6 +13,7 @@ validation](docs/LINUX.md). macOS remains unvalidated.
 
 - Windows installer: [BoardPilot-0.1.11-x64.exe](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.exe).
 - Windows ZIP archive: [BoardPilot-0.1.11-x64.zip](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.zip).
+- Ubuntu and Fedora x64 packages: [Linux downloads and installation](docs/LINUX.md#download-and-install).
 - Release notes and checksums: [Latest release](https://github.com/raczzoli/boardpilot/releases/latest).
 - Development: install Node.js 24 LTS, run `npm ci`, `npm run setup:electron`, then `npm run desktop`.
 - Build the Windows installer and ZIP: `npm run package:win`.
