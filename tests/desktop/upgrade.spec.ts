@@ -1,10 +1,10 @@
-import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import { test, expect, type ElectronApplication, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { AppState } from '../../src/app/store';
-import { simpleSchematic } from './fixtures';
+import { launchDesktop, simpleSchematic } from './fixtures';
 
 const previous = process.env.R89_PREVIOUS_EXECUTABLE ?? path.resolve('release/0.1.6/win-unpacked/R89 BoardView.exe');
 const { version } = JSON.parse(readFileSync(path.resolve('package.json'), 'utf8')) as { version: string };
@@ -20,7 +20,7 @@ test('BoardPilot retains a previous release profile, notes and linked schematic'
   const errors: string[] = [];
   let app: ElectronApplication | undefined, page: Page;
   async function launch(executablePath?: string) {
-    app = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env });
+    app = await launchDesktop(env, executablePath);
     page = await app.firstWindow();
     page.on('pageerror', (e) => errors.push(e.message));
     await expect(page.getByTestId('dropzone')).toBeVisible();

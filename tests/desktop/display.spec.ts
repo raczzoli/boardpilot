@@ -1,8 +1,8 @@
-import { test, expect, _electron as electron, type Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { desktopPage, simpleSchematic as schematic } from './fixtures';
+import { desktopPage, launchDesktop, simpleSchematic as schematic } from './fixtures';
 
 const boardText = `(kicad_pcb (version 20221018) (generator pcbnew)
   (layers (0 "F.Cu" signal) (31 "B.Cu" signal)) (net 1 "GND") (net 2 "SIGNAL")
@@ -43,7 +43,7 @@ for (const fallback of [false, true]) test(`component selection, ground and via 
   const data = await mkdtemp(path.join(os.tmpdir(), 'r89-display-'));
   const env: Record<string, string> = { ...Object.fromEntries(Object.entries(process.env).filter((e): e is [string, string] => typeof e[1] === 'string')), R89_TEST: '1', R89_DATA_DIR: data };
   delete env.ELECTRON_RUN_AS_NODE; delete env.R89_LIBRARY;
-  const launch = () => electron.launch({ ...(process.env.R89_EXECUTABLE ? { executablePath: process.env.R89_EXECUTABLE, args: [] } : { args: ['.'] }), env });
+  const launch = () => launchDesktop(env);
   let app = await launch();
   try {
     let page = await desktopPage(app);

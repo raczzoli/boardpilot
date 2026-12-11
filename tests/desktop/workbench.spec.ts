@@ -1,8 +1,8 @@
-import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import { test, expect, type ElectronApplication, type Page } from '@playwright/test';
 import { mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { desktopPage, simpleSchematic } from './fixtures';
+import { desktopPage, launchDesktop, simpleSchematic } from './fixtures';
 
 const corpus = process.env.R89_CORPUS;
 let application: ElectronApplication;
@@ -12,8 +12,7 @@ const errors: string[] = [];
 test.describe.configure({ mode: 'serial' });
 
 async function launch() {
-  const executablePath = process.env.R89_EXECUTABLE;
-  application = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env: launchEnv });
+  application = await launchDesktop(launchEnv);
   page = await desktopPage(application);
   page.on('pageerror', (error) => { errors.push(error.message); console.log('Page error:', error.stack); });
   await expect(page.getByRole('toolbar', { name: 'Main toolbar' })).toBeVisible();
@@ -40,6 +39,7 @@ test.afterAll(async () => { await application?.close(); });
 test('desktop shell isolates filesystem, opens a real board and finds a component', async () => {
   await expect(page.getByRole('button', { name: 'Library', exact: true })).toBeVisible();
   expect(await page.evaluate(() => typeof (window as unknown as { require?: unknown }).require)).toBe('undefined');
+  expect(await application.evaluate(({ app }) => app.commandLine.hasSwitch('no-sandbox'))).toBe(false);
   await page.locator('#bs-file-input').setInputFiles('fixtures/real/glasgow/glasgow-kicad-boardview.brd');
   await expect(page.getByTestId('inspector')).toBeVisible();
   await page.locator('#bs-search').fill('U1');

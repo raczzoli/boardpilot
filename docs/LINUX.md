@@ -58,7 +58,8 @@ profile and repair records. Back up the profile while BoardPilot is closed.
 
 ## Build from source
 
-Use Node.js 24 LTS on x64 Linux. To build both formats on Ubuntu 24.04 or 26.04:
+Use Node.js 24 LTS on x64 Linux. The GitHub workflow is the complete build recipe.
+For a local build on Ubuntu 24.04 or 26.04, install the following tools:
 
 ```bash
 sudo apt install rpm libarchive-tools libopenjp2-tools libgtk-3-0t64 libnss3 libasound2t64 libgbm1
@@ -68,8 +69,11 @@ npm run package:linux
 ```
 
 The output is written to `release/`. Icon generation launches Electron, so a
-graphical session is required. The workflow uses Xvfb on machines without a
-display and permits user namespaces only for the build's Electron executable.
+graphical session is required. On Ubuntu with restricted user namespaces, the
+unpackaged Electron executable also needs an application-specific AppArmor
+profile: use the **Allow the icon renderer to use Chromium's sandbox** step in
+the workflow with your checkout's absolute path. The workflow uses Xvfb on
+machines without a display and leaves the system-wide namespace policy intact.
 
 ## Validation scope
 
@@ -77,10 +81,14 @@ The [Linux workflow](../.github/workflows/linux.yml) builds both packages on
 Ubuntu 24.04, then installs and tests the same DEB on Ubuntu 24.04 and 26.04.
 It also installs and tests the RPM in a Fedora 45 container as a non-root user.
 The existing desktop suite exercises real board imports, WebGL2 and Canvas2D,
-pin selection, connection guides, PDF rendering, and linked-file reopening.
+pin selection, connection guides, PDF rendering, and repair-note and linked-file
+persistence across restart.
 Both package formats also undergo launcher validation and removal checks.
 
-The automated checks use Xvfb. They do not establish full GNOME/KDE desktop,
+The automated checks use Xvfb and explicitly enable software WebGL for testing
+both rendering paths without a GPU. Chromium's sandbox remains enabled. These
+test flags are not added to the installed application or its launcher.
+The checks do not establish full GNOME/KDE desktop,
 Wayland, GPU-driver, or Fedora SELinux compatibility. A Fedora container shares
 the host kernel and does not replace testing on a Fedora desktop. Private-corpus
 checks and upgrades from a previous Windows executable are skipped on Linux.

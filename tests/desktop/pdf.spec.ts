@@ -1,8 +1,8 @@
-import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import { test, expect, type ElectronApplication, type Page } from '@playwright/test';
 import { mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { desktopPage } from './fixtures';
+import { desktopPage, launchDesktop } from './fixtures';
 
 /** Original fixture: upright text/corner colours with mixed native /Rotate values. */
 function schematic(count = 24) {
@@ -38,8 +38,7 @@ test.beforeEach(async () => {
   errors.length = 0;
   const env: Record<string, string> = { ...Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === 'string')), R89_TEST: '1', R89_DATA_DIR: await mkdtemp(path.join(os.tmpdir(), 'r89-pdf-')) };
   delete env.ELECTRON_RUN_AS_NODE;
-  const executablePath = process.env.R89_EXECUTABLE;
-  app = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env });
+  app = await launchDesktop(env);
   page = await desktopPage(app);
   page.on('pageerror', (e) => errors.push(e.message));
   await expect(page.getByTestId('dropzone')).toBeVisible();

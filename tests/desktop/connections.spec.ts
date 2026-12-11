@@ -1,8 +1,9 @@
-import { test, expect, _electron as electron, type Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { Viewer } from '../../src/app/viewer';
+import { launchDesktop } from './fixtures';
 
 declare global { interface Window { boardloupe: { viewer: Viewer; toScreen(x: number, y: number): [number, number] } } }
 
@@ -87,8 +88,7 @@ for (const fallback of [false, true]) test(`pad clicks show subtle connections a
   const env: Record<string, string> = { ...Object.fromEntries(Object.entries(process.env).filter((e): e is [string, string] => typeof e[1] === 'string')), R89_TEST: '1', R89_DATA_DIR: data };
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.R89_LIBRARY;
-  const executablePath = process.env.R89_EXECUTABLE;
-  const launch = () => electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env });
+  const launch = () => launchDesktop(env);
   let app = await launch();
   try {
     let page = await app.firstWindow();

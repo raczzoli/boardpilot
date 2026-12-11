@@ -1,11 +1,11 @@
-import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import { test, expect, type ElectronApplication, type Page } from '@playwright/test';
 import { mkdtemp, realpath, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { OpenDialogOptions } from 'electron';
 import type { AppState } from '../../src/app/store';
 import type { WorkbenchState } from '../../src/workbench/state';
-import { desktopPage, simpleSchematic } from './fixtures';
+import { desktopPage, launchDesktop, simpleSchematic } from './fixtures';
 
 const boardPath = path.resolve('fixtures/real/glasgow/glasgow-kicad-boardview.brd');
 let app: ElectronApplication, page: Page, pdfPath: string, env: Record<string, string>;
@@ -13,8 +13,7 @@ const errors: string[] = [];
 type PickerGlobal = typeof globalThis & { r89PickerOptions?: OpenDialogOptions };
 
 async function launch() {
-  const executablePath = process.env.R89_EXECUTABLE;
-  app = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env });
+  app = await launchDesktop(env);
   page = await desktopPage(app);
   page.on('pageerror', (e) => errors.push(e.message));
   await expect(page.getByTestId('dropzone')).toBeVisible();
@@ -68,7 +67,7 @@ async function pdfReady() {
   await expect.poll(async () => (await state()).persistence).toBe('saved');
 }
 
-test('Browse opens a board/PDF pair in either order and preserves its association across restart', async () => {
+test('Browse opens a board/PDF pair and preserves its association and repair notes across restart', async () => {
   // PDF first exercises separation before parsing and the correct board identity.
   await pick([pdfPath, boardPath], 'browse');
   await ready(); await pdfReady();
@@ -81,11 +80,22 @@ test('Browse opens a board/PDF pair in either order and preserves its associatio
   await pick([]);
   expect(await state()).toEqual(paired);
 
+  await page.getByRole('button', { name: /Notes & measurements/ }).click();
+  await page.getByRole('textbox', { name: 'Repair note', exact: true }).fill('Supply rail checked; recheck after the next power cycle.');
+  await page.getByRole('textbox', { name: 'voltage', exact: true }).fill('3.30');
+  await page.getByRole('button', { name: 'Save record', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Saved locally');
+  await page.keyboard.press('Escape');
+
   await app.close(); await launch();
   await pick([boardPath], 'shortcut');
   await ready();
   expect(await state()).toMatchObject({ boardId: paired.boardId, boardPath, split: false, savedPdf: pdfPath });
   await expect(page.getByTestId('schematic-panel')).toHaveCount(0);
+  await page.getByRole('button', { name: /Notes & measurements/ }).click();
+  await expect(page.getByRole('dialog')).toContainText('Supply rail checked; recheck after the next power cycle.');
+  await expect(page.getByRole('dialog')).toContainText('Voltage: 3.30 V');
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Board + schematic', exact: true }).click();
   await pdfReady();
   expect((await state()).pdfPath).toBe(pdfPath);

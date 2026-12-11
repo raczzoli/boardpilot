@@ -71,6 +71,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       R89_EXECUTABLE: /opt/BoardPilot/boardpilot
+      R89_SOFTWARE_GL: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
@@ -138,7 +139,7 @@ jobs:
         run: |
           useradd --create-home boardpilot-test
           chown -R boardpilot-test:boardpilot-test "$GITHUB_WORKSPACE"
-          runuser -u boardpilot-test -- env PATH="$PATH" CI=1 LIBGL_ALWAYS_SOFTWARE=1 R89_EXECUTABLE=/opt/BoardPilot/boardpilot dbus-run-session -- xvfb-run -a --server-args="-screen 0 1920x1080x24" npm run test:desktop
+          runuser -u boardpilot-test -- env PATH="$PATH" CI=1 LIBGL_ALWAYS_SOFTWARE=1 R89_SOFTWARE_GL=1 R89_EXECUTABLE=/opt/BoardPilot/boardpilot dbus-run-session -- xvfb-run -a --server-args="-screen 0 1920x1080x24" npm run test:desktop
       - name: Uninstall the RPM
         run: |
           dnf remove -y boardpilot
