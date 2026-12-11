@@ -117,7 +117,7 @@ does not enlarge every via.
 
 Common shortcuts: `Ctrl+O` to open files, `Ctrl+F` to search the board, `M` to
 measure, and `Esc` to close a dialog or clear a selection. The complete list is
-available in **Help & shortcuts**.
+available in **Help & shortcuts**. Use `Cmd` instead of `Ctrl` on macOS.
 
 PDF pages scroll continuously in a vertical stack. Each page keeps its native
 orientation, including documents with mixed landscape and portrait pages. The

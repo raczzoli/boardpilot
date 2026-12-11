@@ -50,7 +50,7 @@ jobs:
           ditto "$mountpoint/BoardPilot.app" "$install_dir/BoardPilot.app"
           executable="$install_dir/BoardPilot.app/Contents/MacOS/BoardPilot"
           test -x "$executable"
-          lipo -verify_arch "$EXPECTED_ARCH" "$executable"
+          lipo "$executable" -verify_arch "$EXPECTED_ARCH"
           codesign --verify --deep --strict --verbose=2 "$install_dir/BoardPilot.app"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$install_dir/BoardPilot.app/Contents/Info.plist"
           echo "R89_EXECUTABLE=$executable" >> "$GITHUB_ENV"
