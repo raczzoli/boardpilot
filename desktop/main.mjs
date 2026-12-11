@@ -13,6 +13,7 @@ const allowed = new Set();
 let window;
 let db;
 let scanGeneration = 0;
+let quitting = false;
 app.setName('BoardPilot');
 // Product language stays English even when Windows uses another locale.
 app.commandLine.appendSwitch('lang', 'en-US');
@@ -328,9 +329,16 @@ const single = app.requestSingleInstanceLock();
 if (!single) app.quit();
 else {
   app.on('second-instance', () => { if (window) { window.restore(); window.show(); window.focus(); } });
-  app.whenReady().then(init).catch((error) => { console.error(error); dialog.showErrorBox('BoardPilot', `Cannot start the application: ${error.message}`); app.quit(); });
+  app.whenReady().then(init).catch((error) => {
+    // Quitting during initial navigation can reject loadURL after the UI appears.
+    // A native error dialog at that point would block shutdown on macOS.
+    if (quitting || window?.isDestroyed()) return;
+    console.error(error);
+    dialog.showErrorBox('BoardPilot', `Cannot start the application: ${error.message}`);
+    app.quit();
+  });
   app.on('window-all-closed', () => app.quit());
-  app.on('before-quit', () => { scanGeneration++; });
+  app.on('before-quit', () => { quitting = true; scanGeneration++; });
   // Renderer beforeunload waits for pending saves. Keep SQLite open until then.
   app.on('will-quit', () => { db?.close(); db = undefined; });
 }
