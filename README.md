@@ -5,6 +5,8 @@ schematics, component and net search, connections, notes, and measurements.
 Windows x64 is the validated platform. The engine and interface are portable;
 macOS and Linux still require platform-specific builds and testing.
 
+![BoardPilot showing the Glasgow board with U1 selected, component search results, and the pin inspector](docs/screenshots/board-overview.png)
+
 ## Download and run
 
 - Windows installer: [BoardPilot-0.1.11-x64.exe](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.exe).
@@ -28,6 +30,21 @@ Windows, the data directory remains `%APPDATA%\R89 BoardView`.
 The app icon, a white B on black with an orange accent, is defined in
 `src/app/brand-mark.svg`. `npm run icons` generates the PNG and the ICO frames
 from 16 to 256 px. Packaging regenerates these assets automatically.
+
+## Screenshots
+
+Captured from the Windows desktop app using the redistributable
+[Glasgow example board](fixtures/PROVENANCE.md). Click an image to view it at full size.
+
+**Net connections.** Search for a net to highlight its connected pads and inspect
+components, pins, and probe points. The lines show electrical connectivity.
+
+[![The SDA net highlighted on the board, with connection guides and probe points in the inspector](docs/screenshots/net-connections.png)](docs/screenshots/net-connections.png)
+
+**Repair notes and measurements.** Attach notes, voltage, resistance, and diode
+readings to a component and save them locally. The record below uses demonstration data.
+
+[![Repair notes and measurements for U1, including a locally saved example record](docs/screenshots/repair-notes.png)](docs/screenshots/repair-notes.png)
 
 ## Using BoardPilot
 
