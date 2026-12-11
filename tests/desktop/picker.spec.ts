@@ -86,6 +86,7 @@ test('Browse opens a board/PDF pair and preserves its association and repair not
   await page.getByRole('button', { name: 'Save record', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Saved locally');
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 
   await app.close(); await launch();
   await pick([boardPath], 'shortcut');
@@ -96,6 +97,7 @@ test('Browse opens a board/PDF pair and preserves its association and repair not
   await expect(page.getByRole('dialog')).toContainText('Supply rail checked; recheck after the next power cycle.');
   await expect(page.getByRole('dialog')).toContainText('Voltage: 3.30 V');
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button', { name: 'Board + schematic', exact: true }).click();
   await pdfReady();
   expect((await state()).pdfPath).toBe(pdfPath);

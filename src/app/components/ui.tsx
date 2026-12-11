@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 
 export function cx(...a: (string | false | null | undefined)[]) {
   return a.filter(Boolean).join(' ');
@@ -124,7 +124,8 @@ export function Dialog({ title, onClose, children, wide, icon }: { title: string
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
-  useEffect(() => {
+  // Focus and Escape must work as soon as the dialog becomes visible.
+  useLayoutEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => {
