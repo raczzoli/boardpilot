@@ -2,6 +2,32 @@
 
 Validation date: 2026-12-10. Target: Windows x64. Current version: 0.1.11. Accepted functional reference: FlexBV Pro 5.
 
+## macOS previews: December 11, 2026
+
+- Separate DMG previews target macOS 15 or later on Apple Silicon and Intel.
+  The [macOS workflow](https://github.com/raczzoli/boardpilot/actions/runs/48857277118)
+  built source commit `ee08abc`, mounted each image, copied the application into
+  an isolated installation folder, and verified its architecture and code signature.
+  Both downloaded DMGs matched their accompanying SHA-256 checksums.
+- Apple Silicon passed 18 desktop checks with WebGL2 and Canvas2D. Intel passed
+  16 with Canvas2D; its hosted VM cannot initialize Metal or SwiftShader/Vulkan,
+  so two WebGL2 cases were excluded. Seven private-fixture or previous-Windows
+  checks per architecture were skipped. Intel hardware acceleration needs a
+  physical Mac check.
+- Each architecture passed TypeScript, ESLint, and 341 unit/format tests; four
+  external-fixture unit checks were skipped. Installed-app tests cover board
+  imports, pin selection, connections, PDFs, native opening and editing shortcuts,
+  clean shutdown, and persisted repair notes and linked files across restart.
+- The same source also passed [Windows validation](https://github.com/raczzoli/boardpilot/actions/runs/48857277129)
+  and [installation and desktop checks on Ubuntu 24.04, Ubuntu 26.04, and Fedora 45](https://github.com/raczzoli/boardpilot/actions/runs/48857277049).
+- The macOS application menu is in English and enables native Command-key editing.
+  Dialog focus and Escape handling are installed before the first paint. Closing
+  the application during initial navigation no longer opens a startup-error dialog.
+- These previews use ad-hoc signatures with the hardened runtime and Electron's
+  required entitlements. They do not have an Apple Developer ID signature or
+  notarization. Finder installation and Gatekeeper's first-launch experience
+  require manual validation. See [MACOS.md](MACOS.md) for downloads and instructions.
+
 ## Linux x64 packages: December 11, 2026
 
 - Native DEB packages target Ubuntu 24.04 and 26.04 LTS; native RPM packages

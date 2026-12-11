@@ -5,9 +5,8 @@ schematics, component and net search, connections, notes, and measurements.
 Windows x64 is the primary validated platform. Linux x64 packages have passed
 automated installation and desktop checks on Ubuntu 24.04 and 26.04 LTS (`.deb`)
 and in a Fedora 45 container (`.rpm`); see [Linux installation and validation](docs/LINUX.md).
-macOS DMG builds for Apple Silicon and Intel are available through the
-[macOS workflow](https://github.com/raczzoli/boardpilot/actions/workflows/macos.yml)
-once its package checks pass; see [macOS installation](docs/MACOS.md).
+macOS 15+ previews for Apple Silicon and Intel have passed automated package
+checks; see [macOS installation and validation](docs/MACOS.md) for their scope.
 
 ![BoardPilot showing the Glasgow board with U1 selected, component search results, and the pin inspector](docs/screenshots/board-overview.png)
 
@@ -29,7 +28,7 @@ artifact for your platform, and extract its ZIP. Artifacts expire after 30 days.
 Windows installers are unsigned. macOS previews are ad-hoc signed and are not
 Apple-notarized; see the [first-launch instructions](docs/MACOS.md#first-launch).
 Intel macOS validation covers Canvas2D; accelerated rendering still needs a
-physical-Mac check. See [macOS validation scope](docs/MACOS.md#validation-scope).
+check on a physical Mac. See [macOS validation scope](docs/MACOS.md#validation-scope).
 The application works offline without an account. Downloading packages or
 installing system and development dependencies requires internet access.
 

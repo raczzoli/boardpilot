@@ -6,13 +6,14 @@ BoardPilot builds separate DMG previews for Apple Silicon (`arm64`) and Intel
 
 ## Download and install
 
-Open a successful [macOS packages workflow run](https://github.com/raczzoli/boardpilot/actions/workflows/macos.yml).
+Use the [validated December 11, 2026 build](https://github.com/raczzoli/boardpilot/actions/runs/48857277118)
+or a newer successful [macOS packages workflow run](https://github.com/raczzoli/boardpilot/actions/workflows/macos.yml).
 Download the artifact matching your Mac:
 
 | Mac | Workflow artifact | Disk image |
 | --- | --- | --- |
-| Apple Silicon | `boardpilot-macos-arm64` | `BoardPilot-<version>-macos-arm64.dmg` |
-| Intel | `boardpilot-macos-x64` | `BoardPilot-<version>-macos-x64.dmg` |
+| Apple Silicon | [boardpilot-macos-arm64](https://github.com/raczzoli/boardpilot/actions/runs/48857277118/artifacts/16562445977) | `BoardPilot-<version>-macos-arm64.dmg` |
+| Intel | [boardpilot-macos-x64](https://github.com/raczzoli/boardpilot/actions/runs/48857277118/artifacts/16561172592) | `BoardPilot-<version>-macos-x64.dmg` |
 
 GitHub may require you to sign in to download artifacts. They are retained for
 30 days and are separate from the published Windows release. Artifacts are only
@@ -74,6 +75,18 @@ and notarization credentials, plus updating `mac.identity` and `mac.notarize` in
 
 ## Validation scope
 
+Validated on December 11, 2026 from source commit `ee08abc` in
+[workflow run 48857277118](https://github.com/raczzoli/boardpilot/actions/runs/48857277118):
+
+| macOS 15 runner | Desktop checks passed | Rendering coverage | Checks not run |
+| --- | --- | --- | --- |
+| Apple Silicon | 18 | WebGL2 and Canvas2D | 7 private-fixture / previous-Windows checks |
+| Intel | 16 | Canvas2D | The same 7 checks, plus 2 WebGL2 cases excluded on this VM |
+
+Both architectures passed TypeScript, ESLint, 341 unit/format tests, DMG mounting,
+application copying, architecture inspection, and code-signature verification.
+Four unit checks requiring external fixtures were skipped on each runner.
+
 The [macOS workflow](../.github/workflows/macos.yml) builds on macOS 15 runners
 for both architectures. It mounts each DMG, copies the app into an isolated
 installation folder, verifies its architecture and code-signature integrity, and
@@ -87,6 +100,5 @@ application continues to select its renderer automatically on both architectures
 The suite covers real board imports, pin selection, connection guides, PDFs,
 native opening and editing shortcuts, clean shutdown, and repair-note and linked-file
 persistence across restart. Private-corpus tests and the previous Windows release
-upgrade check are skipped. A successful CI run is required before describing a
-build as validated. Finder drag-and-drop installation and Gatekeeper's first-launch
-experience still require testing on a physical Mac.
+upgrade check are skipped. Finder drag-and-drop installation and Gatekeeper's
+first-launch experience still require testing on a physical Mac.
