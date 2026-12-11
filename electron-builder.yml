@@ -33,5 +33,42 @@ mac:
   category: public.app-category.developer-tools
 linux:
   icon: assets/icon.png
-  target: AppImage
-  category: Electronics
+  target:
+    - deb
+    - rpm
+  executableName: boardpilot
+  artifactName: BoardPilot-${version}-linux-${arch}.${ext}
+  maintainer: R89 Repairs <1944290+raczzoli@users.noreply.github.com>
+  vendor: R89 Repairs and contributors
+  category: Development;Electronics
+  synopsis: Offline electronics repair workspace
+deb:
+  # Ubuntu 24.04 and 26.04 use the time64 library package names.
+  depends:
+    - libgtk-3-0t64
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0t64
+    - libuuid1
+    - libsecret-1-0
+    - libasound2t64
+    - libgbm1
+  recommends: []
+  packageCategory: electronics
+rpm:
+  depends:
+    - gtk3
+    - libnotify
+    - nss
+    - libXScrnSaver
+    - libXtst
+    - xdg-utils
+    - at-spi2-core
+    - libuuid
+    - libsecret
+    - alsa-lib
+    - mesa-libgbm
+  packageCategory: Applications/Engineering

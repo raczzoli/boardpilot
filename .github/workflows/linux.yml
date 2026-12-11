@@ -1,0 +1,152 @@
+name: Linux packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build DEB and RPM (x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm libarchive-tools libopenjp2-tools libgtk-3-0t64 libnss3 libasound2t64 libgbm1 xvfb xauth
+      - run: npm ci
+      - run: npm run setup:electron
+      - name: Allow the icon renderer to use Chromium's sandbox
+        run: |
+          if sudo aa-status --enabled; then
+            profile="$RUNNER_TEMP/boardpilot-build-electron"
+            cat > "$profile" <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile boardpilot-build-electron "$GITHUB_WORKSPACE/node_modules/electron/dist/electron" flags=(unconfined) {
+            userns,
+          }
+          EOF
+            sudo apparmor_parser --replace "$profile"
+          fi
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Build native Linux packages
+        run: xvfb-run -a npm run package:linux
+      - name: Inspect packages and write checksums
+        working-directory: release
+        run: |
+          dpkg-deb --info ./*.deb
+          rpm -qip ./*.rpm
+          sha256sum ./*.deb ./*.rpm > SHA256SUMS-linux-x64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boardpilot-linux-x64
+          path: |
+            release/*.deb
+            release/*.rpm
+            release/SHA256SUMS-linux-x64.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  ubuntu:
+    name: Install and test Ubuntu ${{ matrix.version }}
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['24.04', '26.04']
+    runs-on: ubuntu-${{ matrix.version }}
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      R89_EXECUTABLE: /opt/BoardPilot/boardpilot
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: boardpilot-linux-x64
+          path: release
+      - name: Install the DEB and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ./release/*.deb xvfb xauth dbus-x11 desktop-file-utils libgl1-mesa-dri fonts-dejavu-core
+          desktop-file-validate /usr/share/applications/boardpilot.desktop
+          test -x /usr/bin/boardpilot
+      - run: npm ci
+      - name: Test the installed application
+        run: dbus-run-session -- xvfb-run -a --server-args="-screen 0 1920x1080x24" npm run test:desktop
+      - name: Uninstall the DEB
+        run: |
+          sudo apt-get remove -y boardpilot
+          test ! -e /usr/bin/boardpilot
+          test ! -e /usr/share/applications/boardpilot.desktop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ubuntu-${{ matrix.version }}-diagnostics
+          path: test-results/
+          retention-days: 7
+
+  fedora:
+    name: Install and test Fedora 45
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: fedora:45
+      # Permit Chromium's namespaces inside this disposable test container.
+      # The application still runs as an ordinary user with its sandbox enabled.
+      options: --cap-add=SYS_ADMIN --security-opt apparmor=unconfined --shm-size=1g
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - name: Install test dependencies
+        run: dnf install -y git tar gzip shadow-utils util-linux xorg-x11-server-Xvfb xorg-x11-xauth dbus-daemon desktop-file-utils mesa-dri-drivers dejavu-sans-fonts
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: boardpilot-linux-x64
+          path: release
+      - name: Install the RPM
+        run: |
+          dnf install -y ./release/*.rpm
+          desktop-file-validate /usr/share/applications/boardpilot.desktop
+          test -x /usr/bin/boardpilot
+      - run: npm ci
+      - name: Test the installed application as an ordinary user
+        run: |
+          useradd --create-home boardpilot-test
+          chown -R boardpilot-test:boardpilot-test "$GITHUB_WORKSPACE"
+          runuser -u boardpilot-test -- env PATH="$PATH" CI=1 LIBGL_ALWAYS_SOFTWARE=1 R89_EXECUTABLE=/opt/BoardPilot/boardpilot dbus-run-session -- xvfb-run -a --server-args="-screen 0 1920x1080x24" npm run test:desktop
+      - name: Uninstall the RPM
+        run: |
+          dnf remove -y boardpilot
+          test ! -e /usr/bin/boardpilot
+          test ! -e /usr/share/applications/boardpilot.desktop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fedora-45-diagnostics
+          path: test-results/
+          retention-days: 7

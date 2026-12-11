@@ -1,7 +1,8 @@
 import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
-import { mkdtemp, readdir } from 'node:fs/promises';
+import { mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { desktopPage, simpleSchematic } from './fixtures';
 
 const corpus = process.env.R89_CORPUS;
 let application: ElectronApplication;
@@ -13,7 +14,7 @@ test.describe.configure({ mode: 'serial' });
 async function launch() {
   const executablePath = process.env.R89_EXECUTABLE;
   application = await electron.launch({ ...(executablePath ? { executablePath, args: [] } : { args: ['.'] }), env: launchEnv });
-  page = await application.firstWindow();
+  page = await desktopPage(application);
   page.on('pageerror', (error) => { errors.push(error.message); console.log('Page error:', error.stack); });
   await expect(page.getByRole('toolbar', { name: 'Main toolbar' })).toBeVisible();
 }
@@ -46,7 +47,9 @@ test('desktop shell isolates filesystem, opens a real board and finds a componen
   await page.getByRole('listbox', { name: 'Search results' }).getByRole('option').first().click();
   await expect(page.getByTestId('inspector')).toContainText('U1');
   await expect(page.getByRole('button', { name: 'Notes & measurements' })).toBeEnabled();
-  const blocked = await page.evaluate(async () => { try { await window.r89!.readPdf('C:\\Windows\\win.ini'); return false; } catch { return true; } });
+  const unselected = path.join(await mkdtemp(path.join(os.tmpdir(), 'boardpilot-unselected-')), 'unselected.pdf');
+  await writeFile(unselected, simpleSchematic());
+  const blocked = await page.evaluate(async (file) => { try { await window.r89!.readPdf(file); return false; } catch { return true; } }, unselected);
   expect(blocked).toBe(true);
   await page.getByRole('button', { name: 'Both sides', exact: true }).click();
   await expect(page.getByTestId('secondary-board-canvas')).toBeVisible();
