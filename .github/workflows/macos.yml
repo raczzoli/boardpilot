@@ -58,6 +58,7 @@ jobs:
         env:
           # Intel macOS VMs have no usable GPU; keep both renderer paths covered.
           R89_SOFTWARE_GL: ${{ matrix.arch == 'x64' && '1' || '0' }}
+          DEBUG: pw:browser
         run: npm run test:desktop -- --max-failures=1
       - name: Write checksums
         working-directory: release

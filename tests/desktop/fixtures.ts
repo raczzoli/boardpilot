@@ -4,7 +4,7 @@ import { _electron as electron, type ElectronApplication } from '@playwright/tes
 export function launchDesktop(env: Record<string, string>, executablePath = process.env.R89_EXECUTABLE) {
   // Some CI runners have no GPU. Opt into software WebGL only for this test run.
   const args = env.R89_SOFTWARE_GL === '1'
-    ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
+    ? ['--use-gl=angle', process.platform === 'darwin' ? '--use-angle=swiftshader-webgl' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
   if (!executablePath) args.push('.');
   return electron.launch({ ...(executablePath ? { executablePath } : {}), args, env, chromiumSandbox: true });
 }
