@@ -2,8 +2,8 @@ import { _electron as electron, type ElectronApplication } from '@playwright/tes
 
 /** Exercise installed packages with the sandbox enabled, including in Linux CI. */
 export function launchDesktop(env: Record<string, string>, executablePath = process.env.R89_EXECUTABLE) {
-  // Xvfb has no GPU. Opt into Chromium's software WebGL only for this test run.
-  const args = process.platform === 'linux' && env.R89_SOFTWARE_GL === '1'
+  // Some CI runners have no GPU. Opt into software WebGL only for this test run.
+  const args = env.R89_SOFTWARE_GL === '1'
     ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
   if (!executablePath) args.push('.');
   return electron.launch({ ...(executablePath ? { executablePath } : {}), args, env, chromiumSandbox: true });

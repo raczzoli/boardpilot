@@ -55,6 +55,9 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$install_dir/BoardPilot.app/Contents/Info.plist"
           echo "R89_EXECUTABLE=$executable" >> "$GITHUB_ENV"
       - name: Test the installed application
+        env:
+          # Intel macOS VMs have no usable GPU; keep both renderer paths covered.
+          R89_SOFTWARE_GL: ${{ matrix.arch == 'x64' && '1' || '0' }}
         run: npm run test:desktop -- --max-failures=1
       - name: Write checksums
         working-directory: release

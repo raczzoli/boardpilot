@@ -78,6 +78,8 @@ The [macOS workflow](../.github/workflows/macos.yml) builds on macOS 15 runners
 for both architectures. It mounts each DMG, copies the app into an isolated
 installation folder, verifies its architecture and code-signature integrity, and
 runs the desktop suite against that installed copy with Chromium's sandbox enabled.
+The Intel runner uses software WebGL because its virtual machine has no usable
+GPU. This test setting is not applied to the application users launch.
 
 The suite covers real board imports, WebGL2 and Canvas2D rendering, pin selection,
 connection guides, PDFs, native opening shortcuts, and repair-note and linked-file
