@@ -4,12 +4,29 @@ import os from 'node:os';
 import path from 'node:path';
 import { desktopPage, launchDesktop } from './fixtures';
 
-test('macOS supports native copy, paste, and undo in text fields', async () => {
-  test.skip(process.platform !== 'darwin', 'Requires the macOS application menu.');
+test.skip(process.platform !== 'darwin', 'Requires macOS.');
+
+async function launchMac() {
   const env: Record<string, string> = { ...Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => typeof entry[1] === 'string')), R89_TEST: '1', R89_DATA_DIR: await mkdtemp(path.join(os.tmpdir(), 'boardpilot-mac-')) };
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.R89_LIBRARY;
-  const app = await launchDesktop(env);
+  return launchDesktop(env);
+}
+
+test('macOS quits cleanly from the start screen', async () => {
+  test.setTimeout(30000);
+  const app = await launchMac();
+  try {
+    const page = await desktopPage(app);
+    await expect(page.getByTestId('dropzone')).toBeVisible();
+  } finally {
+    await app.close();
+  }
+  expect(app.process().exitCode).toBe(0);
+});
+
+test('macOS supports native copy, paste, and undo in text fields', async () => {
+  const app = await launchMac();
   try {
     const page = await desktopPage(app);
     await page.locator('#bs-file-input').setInputFiles('fixtures/real/glasgow/glasgow-kicad-boardview.brd');

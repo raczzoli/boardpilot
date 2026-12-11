@@ -162,15 +162,17 @@ for (const [format, fixture] of [['fz', 'fz-default-key.fz'], ['xzz', 'xzz-defau
   expect(await keys()).toEqual({});
 });
 
-for (const format of ['fz', 'xzz']) test(`a local standard ${format.toUpperCase()} opens automatically with a fresh profile`, async () => {
+for (const format of ['fz', 'xzz']) test.describe(`private ${format.toUpperCase()} fixture`, () => {
   const localFile = process.env[`R89_${format.toUpperCase()}_FILE`];
   test.skip(!localFile, `Set R89_${format.toUpperCase()}_FILE to a private board for local validation.`);
-  await pick([localFile!], 'browse'); await ready();
-  await expect(page.getByTestId('error-message')).toHaveCount(0);
-  const result = await state();
-  expect(result.format).toBe(format);
-  expect(result.parts).toBeGreaterThan(0);
-  expect(result.pins).toBeGreaterThan(0);
-  await test.info().attach(`local-${format}-counts`, { body: JSON.stringify({ parts: result.parts, pins: result.pins }), contentType: 'application/json' });
-  if (format === 'xzz') await page.screenshot({ path: test.info().outputPath('local-xzz.png') });
+  test(`a local standard ${format.toUpperCase()} opens automatically with a fresh profile`, async () => {
+    await pick([localFile!], 'browse'); await ready();
+    await expect(page.getByTestId('error-message')).toHaveCount(0);
+    const result = await state();
+    expect(result.format).toBe(format);
+    expect(result.parts).toBeGreaterThan(0);
+    expect(result.pins).toBeGreaterThan(0);
+    await test.info().attach(`local-${format}-counts`, { body: JSON.stringify({ parts: result.parts, pins: result.pins }), contentType: 'application/json' });
+    if (format === 'xzz') await page.screenshot({ path: test.info().outputPath('local-xzz.png') });
+  });
 });
