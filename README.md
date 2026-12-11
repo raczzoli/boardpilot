@@ -28,6 +28,8 @@ artifact for your platform, and extract its ZIP. Artifacts expire after 30 days.
 
 Windows installers are unsigned. macOS previews are ad-hoc signed and are not
 Apple-notarized; see the [first-launch instructions](docs/MACOS.md#first-launch).
+Intel macOS validation covers Canvas2D; accelerated rendering still needs a
+physical-Mac check. See [macOS validation scope](docs/MACOS.md#validation-scope).
 The application works offline without an account. Downloading packages or
 installing system and development dependencies requires internet access.
 

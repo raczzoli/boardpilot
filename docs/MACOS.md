@@ -78,11 +78,14 @@ The [macOS workflow](../.github/workflows/macos.yml) builds on macOS 15 runners
 for both architectures. It mounts each DMG, copies the app into an isolated
 installation folder, verifies its architecture and code-signature integrity, and
 runs the desktop suite against that installed copy with Chromium's sandbox enabled.
-The Intel runner uses software WebGL because its virtual machine has no usable
-GPU. This test setting is not applied to the application users launch.
+Apple Silicon checks cover WebGL2 and Canvas2D. The Intel runner cannot initialize
+Metal or SwiftShader/Vulkan, so its two WebGL2-specific checks are excluded.
+The remaining desktop checks exercise Canvas2D and application features. Intel
+hardware acceleration still needs validation on a physical Mac. The installed
+application continues to select its renderer automatically on both architectures.
 
-The suite covers real board imports, WebGL2 and Canvas2D rendering, pin selection,
-connection guides, PDFs, native opening shortcuts, and repair-note and linked-file
+The suite covers real board imports, pin selection, connection guides, PDFs,
+native opening and editing shortcuts, clean shutdown, and repair-note and linked-file
 persistence across restart. Private-corpus tests and the previous Windows release
 upgrade check are skipped. A successful CI run is required before describing a
 build as validated. Finder drag-and-drop installation and Gatekeeper's first-launch

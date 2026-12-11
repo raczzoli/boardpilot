@@ -16,13 +16,14 @@ async function launchMac() {
 test('macOS quits cleanly from the start screen', async () => {
   test.setTimeout(30000);
   const app = await launchMac();
+  const child = app.process();
   try {
     const page = await desktopPage(app);
     await expect(page.getByTestId('dropzone')).toBeVisible();
   } finally {
     await app.close();
   }
-  expect(app.process().exitCode).toBe(0);
+  expect(child.exitCode).toBe(0);
 });
 
 test('macOS supports native copy, paste, and undo in text fields', async () => {

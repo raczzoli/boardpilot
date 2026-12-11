@@ -54,12 +54,18 @@ jobs:
           codesign --verify --deep --strict --verbose=2 "$install_dir/BoardPilot.app"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$install_dir/BoardPilot.app/Contents/Info.plist"
           echo "R89_EXECUTABLE=$executable" >> "$GITHUB_ENV"
-      - name: Test the installed application
+      - name: Test the installed application with WebGL2 and Canvas2D
+        if: matrix.arch == 'arm64'
         env:
-          # Intel macOS VMs have no usable GPU; keep both renderer paths covered.
-          R89_SOFTWARE_GL: ${{ matrix.arch == 'x64' && '1' || '0' }}
           DEBUG: pw:browser
         run: npm run test:desktop -- --max-failures=1
+      - name: Test the installed application with Canvas2D on the Intel runner
+        if: matrix.arch == 'x64'
+        env:
+          DEBUG: pw:browser
+        # This VM cannot initialize Metal or SwiftShader/Vulkan. The two WebGL2
+        # cases require a physical Intel Mac; all other desktop checks still run.
+        run: npm run test:desktop -- --max-failures=1 --grep-invert '\(WebGL2\)'
       - name: Write checksums
         working-directory: release
         run: shasum -a 256 ./*.dmg > SHA256SUMS-macos-${{ matrix.arch }}.txt
