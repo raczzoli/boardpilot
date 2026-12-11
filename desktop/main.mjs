@@ -293,7 +293,24 @@ async function init() {
     if (!p || typeof p !== 'string' || !/\.pdf$/i.test(p)) return null;
     return payload(await authorize(p));
   });
-  Menu.setApplicationMenu(null);
+  // macOS uses the application menu for standard Command-key editing actions.
+  Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([
+    { label: 'BoardPilot', submenu: [
+      { role: 'about', label: 'About BoardPilot' }, { type: 'separator' },
+      { role: 'hide', label: 'Hide BoardPilot' }, { role: 'hideOthers', label: 'Hide Others' },
+      { role: 'unhide', label: 'Show All' }, { type: 'separator' },
+      { role: 'quit', label: 'Quit BoardPilot' },
+    ] },
+    { label: 'Edit', submenu: [
+      { role: 'undo', label: 'Undo' }, { role: 'redo', label: 'Redo' }, { type: 'separator' },
+      { role: 'cut', label: 'Cut' }, { role: 'copy', label: 'Copy' },
+      { role: 'paste', label: 'Paste' }, { role: 'selectAll', label: 'Select All' },
+    ] },
+    { label: 'Window', submenu: [
+      { role: 'minimize', label: 'Minimize' }, { role: 'zoom', label: 'Zoom' },
+      { role: 'close', label: 'Close Window' },
+    ] },
+  ]) : null);
   // Hidden test windows need offscreen frames for PDF.js' animation-frame render
   // queue. Normal windows render through the desktop compositor as before.
   window = new BrowserWindow({ width: 1600, height: 1000, minWidth: 1000, minHeight: 650, show: false, backgroundColor: '#111820', title: 'BoardPilot', icon: path.join(assets, 'icon.png'), webPreferences: { preload: path.join(here, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, backgroundThrottling: false, offscreen: process.env.R89_TEST === '1', spellcheck: false } });

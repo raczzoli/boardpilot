@@ -17,6 +17,7 @@
     "desktop": "npm run build && node tools/launch.mjs",
     "package:win": "npm run icons && npm run build && electron-builder --win nsis zip --x64 --publish never",
     "package:linux": "npm run icons && npm run build && electron-builder --linux deb rpm --x64 --publish never",
+    "package:mac": "npm run icons && npm run build && electron-builder --mac dmg --publish never",
     "package:dir": "npm run icons && npm run build && electron-builder --dir --publish never",
     "test:desktop": "playwright test -c playwright.desktop.config.ts",
     "test:corpus": "tsx tools/check-corpus.ts",

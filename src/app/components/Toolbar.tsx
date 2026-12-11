@@ -60,7 +60,7 @@ export function Toolbar() {
       <IconButton label="Toggle explorer" shortcut="[" active={prefs.sidebar} onClick={() => setPrefs({ sidebar: !prefs.sidebar })}>
         <PanelLeft size={16} />
       </IconButton>
-      <IconButton label="Open boardview or schematic" shortcut="Ctrl+O" onClick={openPicker}>
+      <IconButton label="Open boardview or schematic" shortcut="Ctrl/⌘+O" onClick={openPicker}>
         <FolderOpen size={16} />
       </IconButton>
       <FileMenu />

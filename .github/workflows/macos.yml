@@ -1,0 +1,75 @@
+name: macOS packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build and test macOS (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+            binary_arch: arm64
+          - arch: x64
+            runner: macos-15-intel
+            binary_arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run setup:electron
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Build the native DMG
+        run: npm run package:mac -- --${{ matrix.arch }}
+      - name: Mount the DMG and install the app in an isolated folder
+        env:
+          EXPECTED_ARCH: ${{ matrix.binary_arch }}
+        run: |
+          image=$(find release -maxdepth 1 -name '*.dmg' -print)
+          test -f "$image"
+          mountpoint="$RUNNER_TEMP/boardpilot-dmg"
+          install_dir="$RUNNER_TEMP/boardpilot-installed"
+          mkdir -p "$mountpoint" "$install_dir"
+          hdiutil attach "$image" -nobrowse -readonly -mountpoint "$mountpoint"
+          trap 'hdiutil detach "$mountpoint"' EXIT
+          ditto "$mountpoint/BoardPilot.app" "$install_dir/BoardPilot.app"
+          executable="$install_dir/BoardPilot.app/Contents/MacOS/BoardPilot"
+          test -x "$executable"
+          lipo -verify_arch "$EXPECTED_ARCH" "$executable"
+          codesign --verify --deep --strict --verbose=2 "$install_dir/BoardPilot.app"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$install_dir/BoardPilot.app/Contents/Info.plist"
+          echo "R89_EXECUTABLE=$executable" >> "$GITHUB_ENV"
+      - name: Test the installed application
+        run: npm run test:desktop -- --max-failures=1
+      - name: Write checksums
+        working-directory: release
+        run: shasum -a 256 ./*.dmg > SHA256SUMS-macos-${{ matrix.arch }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boardpilot-macos-${{ matrix.arch }}
+          path: |
+            release/*.dmg
+            release/SHA256SUMS-macos-${{ matrix.arch }}.txt
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: macos-${{ matrix.arch }}-diagnostics
+          path: test-results/
+          retention-days: 7

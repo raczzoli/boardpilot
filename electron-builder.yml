@@ -29,8 +29,21 @@ nsis:
   installerIcon: assets/icon.ico
   uninstallerIcon: assets/icon.ico
 mac:
+  icon: assets/icon.png
   target: dmg
+  artifactName: BoardPilot-${version}-macos-${arch}.${ext}
   category: public.app-category.developer-tools
+  minimumSystemVersion: '15.0'
+  # Runnable preview builds; no Apple Developer ID or notarization credentials.
+  identity: '-'
+  hardenedRuntime: true
+  notarize: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    CFBundleDevelopmentRegion: en
+    CFBundleLocalizations:
+      - en
 linux:
   icon: assets/icon.png
   target:

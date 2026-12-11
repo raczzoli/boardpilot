@@ -5,24 +5,35 @@ schematics, component and net search, connections, notes, and measurements.
 Windows x64 is the primary validated platform. Linux x64 packages have passed
 automated installation and desktop checks on Ubuntu 24.04 and 26.04 LTS (`.deb`)
 and in a Fedora 45 container (`.rpm`); see [Linux installation and validation](docs/LINUX.md).
-macOS remains unvalidated.
+macOS DMG builds for Apple Silicon and Intel are available through the
+[macOS workflow](https://github.com/raczzoli/boardpilot/actions/workflows/macos.yml)
+once its package checks pass; see [macOS installation](docs/MACOS.md).
 
 ![BoardPilot showing the Glasgow board with U1 selected, component search results, and the pin inspector](docs/screenshots/board-overview.png)
 
 ## Download and run
 
-- Windows installer: [BoardPilot-0.1.11-x64.exe](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.exe).
-- Windows ZIP archive: [BoardPilot-0.1.11-x64.zip](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.zip).
-- Ubuntu and Fedora x64 packages: [Linux downloads and installation](docs/LINUX.md#download-and-install).
-- Release notes and checksums: [Latest release](https://github.com/raczzoli/boardpilot/releases/latest).
-- Development: install Node.js 24 LTS, run `npm ci`, `npm run setup:electron`, then `npm run desktop`.
-- Build the Windows installer and ZIP: `npm run package:win`.
-- Build the Ubuntu DEB and Fedora RPM on Linux: `npm run package:linux`.
+| Platform | Architecture | Download | Install and run |
+| --- | --- | --- | --- |
+| Windows | Intel / AMD x64 | [Installer (.exe)](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.exe) · [ZIP](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.zip) | Run the installer, or extract the entire ZIP and run `BoardPilot.exe`. |
+| Linux — Ubuntu 24.04 / 26.04 LTS | Intel / AMD x64 | [DEB package](docs/LINUX.md#download-and-install) | Install with `sudo apt install ./BoardPilot-*-linux-*.deb`, then open **BoardPilot**. |
+| Linux — Fedora 45 | Intel / AMD x64 | [RPM package](docs/LINUX.md#download-and-install) | Install with `sudo dnf install ./BoardPilot-*-linux-*.rpm`, then open **BoardPilot**. |
+| macOS 15+ | Apple Silicon (arm64) | [DMG preview](docs/MACOS.md#download-and-install) | Open the `arm64.dmg`, drag **BoardPilot** to **Applications**, then launch it. |
+| macOS 15+ | Intel (x64) | [DMG preview](docs/MACOS.md#download-and-install) | Open the `x64.dmg`, drag **BoardPilot** to **Applications**, then launch it. |
 
-Extract the entire ZIP into one folder and run `BoardPilot.exe`. Keep all extracted
-files together. The application does not require an account or internet access.
-Installing dependencies and packaging for the first time require internet access.
-Windows installers are not digitally signed.
+Windows downloads are from the [published release](https://github.com/raczzoli/boardpilot/releases/latest),
+which includes release notes and checksums. Linux and macOS downloads are workflow
+artifacts: select a successful run, sign in to GitHub if prompted, download the
+artifact for your platform, and extract its ZIP. Artifacts expire after 30 days.
+
+Windows installers are unsigned. macOS previews are ad-hoc signed and are not
+Apple-notarized; see the [first-launch instructions](docs/MACOS.md#first-launch).
+The application works offline without an account. Downloading packages or
+installing system and development dependencies requires internet access.
+
+To run from source, install Node.js 24 LTS, then run `npm ci`,
+`npm run setup:electron`, and `npm run desktop`. Build on the corresponding OS
+with `npm run package:win`, `npm run package:linux`, or `npm run package:mac`.
 
 The application, installer, documentation, and release notes are in English.
 
@@ -52,8 +63,9 @@ readings to a component and save them locally. The record below uses demonstrati
 
 ## Using BoardPilot
 
-1. Use **Browse files**, **Open boardview or schematic**, or `Ctrl+O` to select a
-   boardview and PDF together with `Ctrl`/`Shift`. You can also open a single file
+1. Use **Browse files**, **Open boardview or schematic**, or `Ctrl+O` (`Cmd+O` on
+   macOS) to select a boardview and PDF together with `Ctrl`/`Shift` (`Cmd`/`Shift`
+   on macOS). You can also open a single file
    or drag and drop files. For an ASC set, the desktop picker automatically adds
    companion files from the same folder without duplicates.
 2. Use **Link PDF** or drag and drop a schematic to open it beside the board.

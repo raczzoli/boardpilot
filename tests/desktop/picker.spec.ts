@@ -20,7 +20,7 @@ async function launch() {
 }
 test.beforeEach(async () => {
   errors.length = 0;
-  // Electron resolves Windows short paths before persisting selected files.
+  // Match Electron's canonical paths, including Windows short paths and macOS /private.
   const data = await realpath(await mkdtemp(path.join(os.tmpdir(), 'r89-picker-')));
   pdfPath = path.join(data, 'schematic.PDF');
   await writeFile(pdfPath, simpleSchematic());
@@ -41,7 +41,7 @@ async function pick(files: string[], trigger: 'browse' | 'toolbar' | 'shortcut' 
     }) as typeof dialog.showOpenDialog;
   }, files);
   if (trigger === 'browse') await page.getByRole('button', { name: /Browse files/ }).click();
-  else if (trigger === 'shortcut') await page.keyboard.press('Control+o');
+  else if (trigger === 'shortcut') await page.keyboard.press('ControlOrMeta+o');
   else await page.getByRole('button', { name: 'Open boardview or schematic', exact: true }).click();
   await expect.poll(() => app.evaluate(() => (globalThis as PickerGlobal).r89PickerOptions?.properties)).toEqual(expect.arrayContaining(['openFile', 'multiSelections']));
   const options = await app.evaluate(() => (globalThis as PickerGlobal).r89PickerOptions!);
