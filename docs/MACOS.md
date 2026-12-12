@@ -6,20 +6,15 @@ BoardPilot builds separate DMG previews for Apple Silicon (`arm64`) and Intel
 
 ## Download and install
 
-Use the [validated December 11, 2026 build](https://github.com/raczzoli/boardpilot/actions/runs/48857277118)
-or a newer successful [macOS packages workflow run](https://github.com/raczzoli/boardpilot/actions/workflows/macos.yml).
-Download the artifact matching your Mac:
+Download the disk image matching your Mac from
+[BoardPilot 0.1.12](https://github.com/raczzoli/boardpilot/releases/tag/v0.1.12):
 
-| Mac | Workflow artifact | Disk image |
+| Mac | Download | Checksum |
 | --- | --- | --- |
-| Apple Silicon | [boardpilot-macos-arm64](https://github.com/raczzoli/boardpilot/actions/runs/48857277118/artifacts/16562445977) | `BoardPilot-<version>-macos-arm64.dmg` |
-| Intel | [boardpilot-macos-x64](https://github.com/raczzoli/boardpilot/actions/runs/48857277118/artifacts/16561172592) | `BoardPilot-<version>-macos-x64.dmg` |
+| Apple Silicon | [ARM64 DMG](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/BoardPilot-0.1.12-macos-arm64.dmg) | [SHA-256](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/SHA256SUMS-macos-arm64.txt) |
+| Intel | [x64 DMG](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/BoardPilot-0.1.12-macos-x64.dmg) | [SHA-256](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/SHA256SUMS-macos-x64.txt) |
 
-GitHub may require you to sign in to download artifacts. They are retained for
-30 days and are separate from the published Windows release. Artifacts are only
-uploaded after the corresponding installed-app tests pass.
-
-Extract the artifact ZIP. In the extracted directory, check its checksum file
+No GitHub sign-in is required. Save the checksum file beside the DMG. Check it
 with `shasum -a 256 --check SHA256SUMS-macos-arm64.txt` or
 `shasum -a 256 --check SHA256SUMS-macos-x64.txt`. The checksums confirm that the
 DMG matches the accompanying checksum file; they do not establish developer identity.

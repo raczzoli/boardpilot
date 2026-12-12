@@ -105,6 +105,7 @@ test('Browse opens a board/PDF pair and preserves its association and repair not
   await pick([boardPath, pdfPath]);
   await ready(); await pdfReady();
   expect((await state()).boardId).toBe(paired.boardId);
+  await page.getByRole('button', { name: 'PDF options', exact: true }).click();
   await page.getByRole('button', { name: 'Unlink PDF', exact: true }).click();
   await pick([pdfPath]);
   await pdfReady();

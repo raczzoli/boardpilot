@@ -14,16 +14,15 @@ checks; see [macOS installation and validation](docs/MACOS.md) for their scope.
 
 | Platform | Architecture | Download | Install and run |
 | --- | --- | --- | --- |
-| Windows | Intel / AMD x64 | [Installer (.exe)](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.exe) · [ZIP](https://github.com/raczzoli/boardpilot/releases/download/v0.1.11/BoardPilot-0.1.11-x64.zip) | Run the installer, or extract the entire ZIP and run `BoardPilot.exe`. |
+| Windows | Intel / AMD x64 | [Installer (.exe)](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/BoardPilot-0.1.12-x64.exe) · [ZIP](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/BoardPilot-0.1.12-x64.zip) | Run the installer, or extract the entire ZIP and run `BoardPilot.exe`. |
 | Linux — Ubuntu 24.04 / 26.04 LTS | Intel / AMD x64 | [DEB package](docs/LINUX.md#download-and-install) | Install with `sudo apt install ./BoardPilot-*-linux-*.deb`, then open **BoardPilot**. |
 | Linux — Fedora 45 | Intel / AMD x64 | [RPM package](docs/LINUX.md#download-and-install) | Install with `sudo dnf install ./BoardPilot-*-linux-*.rpm`, then open **BoardPilot**. |
 | macOS 15+ | Apple Silicon (arm64) | [DMG preview](docs/MACOS.md#download-and-install) | Open the `arm64.dmg`, drag **BoardPilot** to **Applications**, then launch it. |
 | macOS 15+ | Intel (x64) | [DMG preview](docs/MACOS.md#download-and-install) | Open the `x64.dmg`, drag **BoardPilot** to **Applications**, then launch it. |
 
-Windows downloads are from the [published release](https://github.com/raczzoli/boardpilot/releases/latest),
-which includes release notes and checksums. Linux and macOS downloads are workflow
-artifacts: select a successful run, sign in to GitHub if prompted, download the
-artifact for your platform, and extract its ZIP. Artifacts expire after 30 days.
+All platform downloads are available from the [published release](https://github.com/raczzoli/boardpilot/releases/latest),
+along with release notes and SHA-256 checksums. Download the package matching
+your operating system and processor; a GitHub account is not required.
 
 Windows installers are unsigned. macOS previews are ad-hoc signed and are not
 Apple-notarized; see the [first-launch instructions](docs/MACOS.md#first-launch).
@@ -70,12 +69,20 @@ readings to a component and save them locally. The record below uses demonstrati
    or drag and drop files. For an ASC set, the desktop picker automatically adds
    companion files from the same folder without duplicates.
 2. Use **Link PDF** or drag and drop a schematic to open it beside the board.
-   Resize the divider with the mouse or arrow keys.
+   Resize the divider with the mouse or arrow keys. The PDF has one compact
+   toolbar: open **Search schematic** with the magnifying glass or `Ctrl+F`
+   (`Cmd+F` on macOS) while the PDF is focused. **PDF options** contains
+   **Change PDF**, linked navigation, and **Unlink PDF**.
 3. Search for a component in the left panel or select a pin. The inspector shows
    pins, nets, and connections; the schematic automatically searches for the
-   selected reference or net.
+   selected reference or net. Component navigation compares nearby pin labels,
+   connected nets, and component values to prefer the circuit over a table,
+   note, or block diagram. It waits for indexing to finish before choosing a
+   destination; manual navigation takes precedence while it waits.
 4. Click a recognized reference in the PDF to select its component or net on the
-   board. Use **Schematic occurrences** when there are multiple matches.
+   board. Open **Search schematic → Schematic occurrences** when there are
+   multiple matches. All occurrences remain available; unusual PDF layouts may
+   still need a manual choice.
 5. Open **Library → Add folder** to add a local library. Use **Part finder →
    Index schematics** to search for the same reference across your schematics.
 6. **Notes & measurements** saves repair notes, voltage, resistance, and diode

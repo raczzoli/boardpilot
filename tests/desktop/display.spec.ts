@@ -111,6 +111,7 @@ for (const fallback of [false, true]) test(`component selection, ground and via 
       await drop(page, [{ name: 'display.pdf', text: schematic() }]);
       await expect(page.getByTestId('schematic-panel')).toBeVisible();
       await expect(page.locator('.r89-pdf-status')).toContainText('1 page indexed');
+      await page.getByRole('button', { name: 'PDF options', exact: true }).click();
       await page.getByRole('button', { name: 'Unlink PDF', exact: true }).click();
       await expect(page.getByTestId('schematic-panel')).toHaveCount(0);
       const pdfPath = path.join(data, 'display.pdf'); await writeFile(pdfPath, schematic());

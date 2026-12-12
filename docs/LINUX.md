@@ -13,16 +13,17 @@ ARM64 and other distributions are not part of this validation scope.
 
 ## Download and install
 
-Open a successful [Linux packages workflow run](https://github.com/raczzoli/boardpilot/actions/workflows/linux.yml)
-and download the `boardpilot-linux-x64` artifact. Extract the ZIP before installing.
-GitHub may require you to sign in to download workflow artifacts; they are retained
-for 30 days. These builds are separate from the published Windows release.
+Download the packages from [BoardPilot 0.1.12](https://github.com/raczzoli/boardpilot/releases/tag/v0.1.12):
 
-The artifact contains a DEB, an RPM, and `SHA256SUMS-linux-x64.txt`. In the extracted
-directory, verify the checksums:
+- [Ubuntu DEB](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/BoardPilot-0.1.12-linux-x64.deb)
+- [Fedora RPM](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/BoardPilot-0.1.12-linux-x64.rpm)
+- [Linux checksums](https://github.com/raczzoli/boardpilot/releases/download/v0.1.12/SHA256SUMS-linux-x64.txt)
+
+No GitHub sign-in is required. Save the checksum file beside your downloaded
+package and verify it:
 
 ```bash
-sha256sum --check SHA256SUMS-linux-x64.txt
+sha256sum --ignore-missing --check SHA256SUMS-linux-x64.txt
 ```
 
 Install the DEB on Ubuntu 24.04 or 26.04:

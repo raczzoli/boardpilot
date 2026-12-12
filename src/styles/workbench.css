@@ -9,14 +9,17 @@
 .r89-divider { width:7px; flex-shrink:0; cursor:col-resize; background:var(--panel2); border-inline:1px solid var(--line); touch-action:none; }
 .r89-divider:hover,.r89-divider:focus { background:var(--accent); outline:none; }
 .r89-schematic { flex:1; display:flex; flex-direction:column; min-width:260px; position:relative; min-height:0; background:var(--panel); }
-.r89-pane-header { display:flex; align-items:center; gap:7px; padding:5px 9px; border-bottom:1px solid var(--line); font-size:12px; min-height:42px; }
-.r89-pane-header strong { font-weight:500; }
-.r89-pdf-search,.r89-pdf-controls { display:flex; align-items:center; gap:4px; padding:5px 8px; border-bottom:1px solid var(--line); flex-shrink:0; }
+.r89-pdf-toolbar { position:relative; flex-shrink:0; }
+.r89-pdf-search,.r89-pdf-controls { display:flex; align-items:center; gap:4px; padding:5px 8px; }
+.r89-pdf-controls { border-bottom:1px solid var(--line); overflow-x:auto; }
+.r89-pdf-popover { position:absolute; top:calc(100% + 6px); right:8px; z-index:20; width:440px; max-width:calc(100% - 16px); background:var(--panel); border:1px solid var(--line2); border-radius:7px; box-shadow:0 4px 20px #0006; }
+.r89-pdf-search { flex-wrap:wrap; }
+.r89-pdf-options { width:260px; display:flex; flex-direction:column; gap:4px; padding:8px; }
 .r89-pdf-search>input,.r89-input { background:var(--panel2); border:1px solid var(--line2); border-radius:5px; padding:7px 9px; color:var(--fg); min-width:0; font-size:13px; }
 .r89-pdf-search>input { flex:1; width:70px; }
 .r89-input:focus,.r89-pdf-search>input:focus { outline:1px solid var(--accent); }
-.r89-pdf-controls input { width:52px; border:1px solid var(--line2); border-radius:4px; background:var(--panel2); color:var(--fg); padding:3px; font-size:12px; }
-.r89-pdf-occurrences { background:var(--panel2); color:var(--muted); font-size:11px; padding:6px 9px; border-bottom:1px solid var(--line); max-width:100%; }
+.r89-pdf-controls input { width:52px; flex-shrink:0; border:1px solid var(--line2); border-radius:4px; background:var(--panel2); color:var(--fg); padding:3px; font-size:12px; }
+.r89-pdf-occurrences { display:block; width:100%; background:var(--panel2); color:var(--muted); font-size:11px; padding:6px 9px; border-top:1px solid var(--line); border-radius:0 0 7px 7px; }
 .r89-pdf-host { flex:1; position:relative; min-height:0; }
 .r89-pdf-scroll { position:absolute; inset:0; overflow:auto; background:#282f38; overscroll-behavior:contain; }
 .r89-pdf-pages { --page-bg-color:white; --page-margin:12px auto; }

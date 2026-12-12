@@ -6,7 +6,7 @@ import type { PdfHit, SchematicDocument } from './pdf';
 
 export interface PdfNavigation { page: number; hit?: PdfHit }
 interface Highlights { references: BoardReferences | null; query: string; exact: boolean; active?: PdfHit }
-interface ViewerEvents { page: (page: number) => void; scale: (scale: number) => void; error: (error: unknown) => void }
+interface ViewerEvents { page: (page: number) => void; scale: (scale: number) => void; error: (error: unknown) => void; interact?: () => void }
 
 /** PDF.js owns page layout, native rotation, rendering priority and canvas eviction. */
 export class SchematicViewer {
@@ -46,7 +46,7 @@ export class SchematicViewer {
       this.decoratePage(pageNumber);
     }, opts);
     // User input cancels a late search focus, so a slow page cannot pull them back.
-    const cancelFocus = () => { this.pending = null; this.navigationId++; };
+    const cancelFocus = () => { this.pending = null; this.navigationId++; events.interact?.(); };
     container.addEventListener('wheel', cancelFocus, { ...opts, passive: true });
     container.addEventListener('pointerdown', cancelFocus, opts);
     container.addEventListener('keydown', cancelFocus, opts);

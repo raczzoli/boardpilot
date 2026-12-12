@@ -115,6 +115,7 @@ test('native rotation, portrait/landscape, text alignment and manual rotation re
   await expect.poll(() => page.locator('.page[data-page-number="1"] canvas').first().evaluate((c) => c.clientWidth / c.clientHeight)).toBeLessThan(1);
   await openFixture(1);
   await expect.poll(() => page.locator('.page canvas').first().evaluate((c) => c.clientWidth / c.clientHeight)).toBeGreaterThan(1.5);
+  await page.getByRole('button', { name: 'PDF options', exact: true }).click();
   await page.getByRole('button', { name: 'Unlink PDF', exact: true }).click();
   await expect(page.getByTestId('schematic-panel')).toHaveCount(0);
 });
@@ -137,6 +138,7 @@ test('continuous scrolling, bounded canvases, distant search and linked referenc
   }
   expect(await page.locator('.page canvas').count()).toBeLessThan(18);
   await go(23);
+  await page.keyboard.press('ControlOrMeta+f');
   await page.getByRole('textbox', { name: 'Search schematic' }).fill('U1');
   await expect(page.getByTestId('pdf-result-count')).toHaveText('1 / 2');
   await page.getByRole('button', { name: 'Previous schematic match', exact: true }).click();
@@ -158,6 +160,7 @@ test('continuous scrolling, bounded canvases, distant search and linked referenc
   await page.getByRole('button', { name: 'Board + schematic', exact: true }).click();
   await expect(page.locator(`.page[data-page-number="${remembered}"]`)).toBeInViewport();
   await expect(hit).not.toBeInViewport();
+  await page.getByRole('button', { name: 'Search schematic', exact: true }).click();
   await page.getByRole('button', { name: 'Next schematic match', exact: true }).click();
   await expect(page.locator('.page[data-page-number="24"] .r89-active-match')).toBeInViewport();
   await page.getByRole('combobox', { name: 'Schematic occurrences', exact: true }).selectOption('0');
@@ -180,7 +183,7 @@ test('local Dell schematics preserve page metadata and scroll to the final page'
   expect(files.length).toBeGreaterThan(0);
   for (const file of files) {
     await page.locator('#r89-pdf-input').setInputFiles(path.join(directory, file));
-    await expect(page.locator('.r89-pane-header strong')).toHaveText(path.basename(file));
+    await expect(page.getByRole('toolbar', { name: 'PDF controls', exact: true })).toHaveAttribute('title', path.basename(file));
     await expect(page.locator('.r89-pdf-status')).toContainText('pages indexed', { timeout: 60000 });
     const metadata = await page.evaluate(async () => {
       const api = (window as unknown as { boardloupe: { workbench: { get(): { pdf: { document: import('pdfjs-dist').PDFDocumentProxy } } } } }).boardloupe;

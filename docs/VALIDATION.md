@@ -1,6 +1,35 @@
 # Validation and release scope
 
-Validation date: 2026-12-10. Target: Windows x64. Current version: 0.1.11. Accepted functional reference: FlexBV Pro 5.
+Validation date: 2026-12-12. Current version: 0.1.12. Accepted functional reference: FlexBV Pro 5.
+
+## 0.1.12: component navigation and a compact PDF workspace
+
+- Selecting a pin preserves the normal colors of unrelated components and
+  pads. Explicit isolation and hide-other-nets controls remain available.
+- The PDF pane uses one compact toolbar. Search opens from its magnifying glass
+  or Ctrl/Cmd+F while the PDF is focused; file and linking actions are in
+  **PDF options**. Search and options float over the document.
+- Automatic component navigation compares the local text layout, pin labels,
+  connected nets, and component values. It favors the drawn circuit over tables,
+  notes, and block diagrams. A selected pin's net can distinguish IC units.
+  Occurrences remain in document order and are all accessible manually.
+- Component navigation waits for indexing to finish. Manual page changes,
+  document interaction, and new searches take precedence over a delayed jump.
+- All 353 unit/format tests passed; four external-fixture checks were skipped.
+  TypeScript, ESLint, and the production build passed. Sixteen focused desktop
+  checks covered PDF navigation, indexing delays, file opening, and both board
+  renderers. Six checks requiring private files were skipped in that run.
+- A separate local check on the 131-page Apple 820-01041-A schematic selected
+  the circuit pages for U7000 (68), U9500 (92), and U7100 (69), with no renderer
+  errors. U7000 also occurs in the component table on page 3 and the block
+  diagram on page 51; both remain manually accessible.
+
+Ranking uses text and layout clues, not a complete reconstruction of the circuit.
+Unusual layouts can still need a manual occurrence choice. Scanned schematics
+require a searchable OCR text layer for automatic linking.
+
+Packages and platform validation results are published with
+[BoardPilot 0.1.12](https://github.com/raczzoli/boardpilot/releases/tag/v0.1.12).
 
 ## macOS previews: December 11, 2026
 

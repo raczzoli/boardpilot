@@ -3,6 +3,7 @@ import { openFiles, selectNet, selectPart, viewer } from '../app/actions';
 import { createStore, store, toast } from '../app/store';
 import { SchematicDocument, type PdfHit } from '../schematic/pdf';
 import { BoardReferences, type BoardTarget } from '../schematic/matching';
+import { componentSearch, preferredComponentHit, type ComponentSearch } from '../schematic/component-matching';
 
 export interface RepairRecord {
   id: string; target: string; targetKind: 'board' | 'part' | 'pin' | 'net'; text: string;
@@ -20,6 +21,7 @@ export interface WorkbenchState {
   candidates: DesktopFile[]; pdf: SchematicDocument | null; pdfName: string; pdfPath: string; pdfError: string;
   pdfLoading: boolean; indexed: number; totalPages: number; page: number; query: string; exact: boolean;
   hits: PdfHit[]; hitIndex: number; linked: boolean; split: boolean; splitRatio: number;
+  queryComponent: ComponentSearch | null; pendingPdfSearch: boolean;
   pdfNavigation: { page: number; hit?: PdfHit } | null;
   panel: null | 'library' | 'notes' | 'multisearch' | 'partfinder' | 'networklinks' | 'photos'; choices: BoardTarget[];
   password: null | { submit: (value: string) => void; reason: number };
@@ -27,6 +29,7 @@ export interface WorkbenchState {
 export const workbench = createStore<WorkbenchState>({
   boardId: '', boardPath: '', workspace: null, persistence: 'saved', candidates: [], pdf: null, pdfName: '', pdfPath: '', pdfError: '',
   pdfLoading: false, indexed: 0, totalPages: 0, page: 1, query: '', exact: true, hits: [], hitIndex: -1,
+  queryComponent: null, pendingPdfSearch: false,
   linked: true, split: false, splitRatio: 0.55, panel: null, choices: [], password: null, pdfNavigation: null,
 });
 let pdfGeneration = 0;
@@ -157,7 +160,7 @@ export async function showSchematic() {
 export function closePdf() {
   pdfGeneration++;
   const previous = workbench.get().pdf;
-  workbench.set({ pdf: null, pdfName: '', pdfPath: '', pdfError: '', pdfLoading: false, indexed: 0, totalPages: 0, hits: [], hitIndex: -1, query: '', page: 1, password: null, split: false, pdfNavigation: null });
+  workbench.set({ pdf: null, pdfName: '', pdfPath: '', pdfError: '', pdfLoading: false, indexed: 0, totalPages: 0, hits: [], hitIndex: -1, query: '', queryComponent: null, pendingPdfSearch: false, page: 1, password: null, split: false, pdfNavigation: null });
   if (previous) void previous.dispose().catch(() => {});
 }
 export async function openPdfPayload(file: DesktopPayload) {
@@ -184,15 +187,15 @@ export async function openPdfBytes(data: Uint8Array, name: string, path: string)
     if (generation !== pdfGeneration) return;
     workbench.set({ pdfLoading: false, totalPages: document.numPages, password: null });
     persistWorkspace({ pdfPath: path, pdfPage: 1 });
+    synchronizeSelection();
     await pdf.index((done, total) => {
       if (generation !== pdfGeneration) return;
       workbench.set({ indexed: done, totalPages: total });
       const current = workbench.get();
-      if (current.query) searchPdf(current.query, current.exact, current.hits.length === 0);
+      if (current.query) searchPdf(current.query, current.exact, (current.pendingPdfSearch && current.linked) || (!current.queryComponent && current.hits.length === 0), current.queryComponent);
     });
     if (generation !== pdfGeneration) return;
     if (pdf.textItems === 0) workbench.set({ pdfError: 'This PDF contains scanned images without searchable text. Viewing works; automatic linking needs a PDF with an OCR text layer.' });
-    else synchronizeSelection();
   } catch (error) {
     if (generation === pdfGeneration) workbench.set({ pdfLoading: false, pdfError: errorText(error), password: null });
   }
@@ -201,7 +204,7 @@ export function setPdfPage(page: number) {
   const total = workbench.get().totalPages;
   if (!Number.isInteger(page) || total < 1) return;
   const next = Math.max(1, Math.min(total, page));
-  workbench.set({ page: next, pdfNavigation: { page: next } });
+  workbench.set({ page: next, pdfNavigation: { page: next }, pendingPdfSearch: false });
   persistWorkspace({ pdfPage: next });
 }
 /** Scrolling updates the page indicator without issuing another scroll request. */
@@ -211,13 +214,25 @@ export function pdfPageVisible(page: number) {
   workbench.set({ page });
   persistWorkspace({ pdfPage: page });
 }
-export function searchPdf(query: string, exact = true, navigate = true) {
+export function searchPdf(query: string, exact = true, navigate = true, component: ComponentSearch | null = null) {
   const s = workbench.get();
   const hits = s.pdf?.search(query, exact) ?? [];
-  const current = hits.findIndex((hit) => hit.page === s.page);
-  const index = hits.length ? Math.max(0, current) : -1;
-  workbench.set({ query, exact, hits, hitIndex: index, ...(navigate && index >= 0 ? { page: hits[index].page, pdfNavigation: { page: hits[index].page, hit: hits[index] } } : {}) });
-  if (navigate && index >= 0 && hits[index].page !== s.page) persistWorkspace({ pdfPage: hits[index].page });
+  // Compare all pages before following a component. An early table match must
+  // not pull the view away while the actual circuit is still being indexed.
+  const pending = navigate && !!component && s.indexed < s.totalPages;
+  const active = !navigate && query === s.query && exact === s.exact ? s.hits[s.hitIndex] : undefined;
+  let index = active ? hits.findIndex((hit) => hit.page === active.page && hit.item === active.item) : -1;
+  if (index < 0 && hits.length) index = component && s.pdf
+    ? preferredComponentHit(s.pdf.pages, hits, component, s.page)
+    : Math.max(0, hits.findIndex((hit) => hit.page === s.page));
+  const jump = navigate && !pending && index >= 0;
+  workbench.set({ query, exact, hits, hitIndex: index, queryComponent: component, pendingPdfSearch: pending,
+    ...(jump ? { page: hits[index].page, pdfNavigation: { page: hits[index].page, hit: hits[index] } } : {}) });
+  if (jump && hits[index].page !== s.page) persistWorkspace({ pdfPage: hits[index].page });
+}
+/** Reading or navigating manually takes precedence over a delayed board click. */
+export function cancelPendingPdfSearch() {
+  if (workbench.get().pendingPdfSearch) workbench.set({ pendingPdfSearch: false });
 }
 export function nextPdfHit(delta: number) {
   const s = workbench.get();
@@ -227,7 +242,7 @@ export function nextPdfHit(delta: number) {
 export function selectPdfHit(hitIndex: number) {
   const hit = workbench.get().hits[hitIndex];
   if (!hit) return;
-  workbench.set({ hitIndex, page: hit.page, pdfNavigation: { page: hit.page, hit } });
+  workbench.set({ hitIndex, page: hit.page, pdfNavigation: { page: hit.page, hit }, pendingPdfSearch: false });
   persistWorkspace({ pdfPage: hit.page });
 }
 export function activateTarget(target: BoardTarget) {
@@ -258,7 +273,10 @@ export function synchronizeSelection() {
   const s = workbench.get();
   if (!s.linked || !s.pdf || fromPdf) return;
   const name = selectionName();
-  if (name) searchPdf(name, true);
+  if (!name) { cancelPendingPdfSearch(); return; }
+  const { board, sel } = store.get();
+  const part = sel.kind === 'part' ? sel.index : sel.kind === 'pin' && board ? board.model.pins.part[sel.index] : -1;
+  searchPdf(name, true, true, board ? componentSearch(board.model, part, sel.kind === 'pin' ? sel.index : -1) : null);
 }
 store.subscribe(() => {
   const s = store.get();

@@ -1,6 +1,6 @@
 {
   "name": "boardpilot",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "private": true,
   "description": "Offline desktop boardview and linked PDF schematic workspace for electronics repair.",
   "homepage": "https://github.com/raczzoli/boardpilot",

@@ -78,6 +78,7 @@ test('real board and PDF support navigation in both directions and durable notes
   }, pdf);
   await page.getByRole('button', { name: 'Link PDF', exact: true }).click();
   await expect(page.locator('.r89-pdf-status')).toContainText('131 pages indexed', { timeout: 60000 });
+  await page.getByRole('button', { name: 'Search schematic', exact: true }).click();
   await page.getByRole('textbox', { name: 'Search schematic' }).fill('U9500');
   await expect(page.getByTestId('pdf-result-count')).not.toHaveText('No matches');
   const ref = 'U9500';
@@ -113,6 +114,7 @@ test('indexes the real PDF library and finds exact references across schematics'
   await expect(page.locator('.r89-library-row').first()).toBeVisible();
   await page.locator('.r89-library-row').filter({ hasText: '820-01041' }).first().click();
   await expect(page.getByRole('dialog')).not.toBeVisible({ timeout: 60000 });
+  await page.getByRole('button', { name: 'Search schematic', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Search schematic' })).toHaveValue('U9500');
 });
 
