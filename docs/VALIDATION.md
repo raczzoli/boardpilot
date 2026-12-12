@@ -29,6 +29,22 @@ Validation date: 2026-12-12. Current version: 0.1.12. Accepted functional refere
   the circuit pages for U7000 (68), U9500 (92), and U7100 (69), with no renderer
   errors. U7000 also occurs in the component table on page 3 and the block
   diagram on page 51; both remain manually accessible.
+- [Windows CI](https://github.com/raczzoli/boardpilot/actions/runs/48959581842)
+  passed 18 desktop checks and packaging. Its nine skipped checks require
+  private fixtures, macOS, or the previous Windows executable.
+- The [Linux workflow](https://github.com/raczzoli/boardpilot/actions/runs/48959581757)
+  passed installation, 18 desktop checks, launcher validation, and removal on
+  each of Ubuntu 24.04, Ubuntu 26.04, and Fedora 45. Nine desktop checks per
+  target were skipped. Both packages retain Chromium's sandbox.
+- The [macOS workflow](https://github.com/raczzoli/boardpilot/actions/runs/48959581734)
+  passed 20 installed-app checks on Apple Silicon and 18 on Intel. Seven private
+  or previous-Windows checks per architecture were skipped; the Intel VM also
+  excludes two WebGL2 cases. DMG installation, architecture inspection, and
+  code-signature verification passed on both architectures.
+- All platform workflows validated source commit `fc940fb` and passed 353
+  unit/format tests, TypeScript, and ESLint. Downloaded Linux and macOS packages
+  matched their workflow checksums. The release includes six packages, one
+  combined SHA-256 file, and separate Linux/macOS checksum files.
 
 Ranking uses text and layout clues, not a complete reconstruction of the circuit.
 Unusual layouts can still need a manual occurrence choice. Scanned schematics

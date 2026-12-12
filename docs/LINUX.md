@@ -94,16 +94,18 @@ Wayland, GPU-driver, or Fedora SELinux compatibility. A Fedora container shares
 the host kernel and does not replace testing on a Fedora desktop. Private-corpus
 checks and upgrades from a previous Windows executable are skipped on Linux.
 
-Validation completed on December 11, 2026:
+Version 0.1.12 validation completed on December 12, 2026:
 
-- 341 unit/format tests passed; four checks requiring external fixtures were skipped.
-- All 16 applicable desktop tests passed on each of Ubuntu 24.04, Ubuntu 26.04,
-  and Fedora 45. Seven private-corpus or previous-Windows-release checks were
-  skipped on each system.
+- 353 unit/format tests passed; four checks requiring external fixtures were skipped.
+- All 18 applicable desktop tests passed on each of Ubuntu 24.04, Ubuntu 26.04,
+  and Fedora 45. Nine checks requiring private files, macOS, or the previous
+  Windows release were skipped on each system.
 - Package installation, desktop-entry validation, and removal passed on all
   three systems. Downloaded DEB and RPM files matched their SHA-256 checksums.
 - The Windows validation workflow also passed.
 
 Results and the package artifact are available in the
-[validated Linux workflow run](https://github.com/raczzoli/boardpilot/actions/runs/48848098451),
-built from commit `bbae1c473fa0c54d6efe7f468f102a8babc419eb`.
+[validated Linux workflow run](https://github.com/raczzoli/boardpilot/actions/runs/48959581757),
+built from commit `fc940fbb54e798182d1354b760bf706e9512505d`. Release filenames use
+`x64` for both native architecture names (`amd64` and `x86_64`); the package bytes
+and hashes are unchanged from the workflow artifacts.

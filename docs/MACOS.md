@@ -70,15 +70,15 @@ and notarization credentials, plus updating `mac.identity` and `mac.notarize` in
 
 ## Validation scope
 
-Validated on December 11, 2026 from source commit `ee08abc` in
-[workflow run 48857277118](https://github.com/raczzoli/boardpilot/actions/runs/48857277118):
+Version 0.1.12 was validated on December 12, 2026 from source commit `fc940fb` in
+[workflow run 48959581734](https://github.com/raczzoli/boardpilot/actions/runs/48959581734):
 
 | macOS 15 runner | Desktop checks passed | Rendering coverage | Checks not run |
 | --- | --- | --- | --- |
-| Apple Silicon | 18 | WebGL2 and Canvas2D | 7 private-fixture / previous-Windows checks |
-| Intel | 16 | Canvas2D | The same 7 checks, plus 2 WebGL2 cases excluded on this VM |
+| Apple Silicon | 20 | WebGL2 and Canvas2D | 7 private-fixture / previous-Windows checks |
+| Intel | 18 | Canvas2D | The same 7 checks, plus 2 WebGL2 cases excluded on this VM |
 
-Both architectures passed TypeScript, ESLint, 341 unit/format tests, DMG mounting,
+Both architectures passed TypeScript, ESLint, 353 unit/format tests, DMG mounting,
 application copying, architecture inspection, and code-signature verification.
 Four unit checks requiring external fixtures were skipped on each runner.
 
