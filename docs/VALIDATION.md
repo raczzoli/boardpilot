@@ -16,9 +16,15 @@ Validation date: 2026-12-12. Current version: 0.1.12. Accepted functional refere
 - Component navigation waits for indexing to finish. Manual page changes,
   document interaction, and new searches take precedence over a delayed jump.
 - All 353 unit/format tests passed; four external-fixture checks were skipped.
-  TypeScript, ESLint, and the production build passed. Sixteen focused desktop
-  checks covered PDF navigation, indexing delays, file opening, and both board
-  renderers. Six checks requiring private files were skipped in that run.
+  TypeScript, ESLint, the production build, and Windows packaging passed.
+- Nineteen desktop checks passed against the packaged Windows executable,
+  covering both board renderers, PDF navigation, indexing delays, file opening,
+  and profile retention across an upgrade. Eight checks for macOS or private
+  fixtures were skipped. The file-picker check waits for a new PDF instance
+  when the same files are reopened; it also passed five repeated local runs.
+- All 348 packaged build, desktop, and license files match the local sources.
+  Attribution notices match, no private files or test fixtures are included,
+  and the Windows ZIP passed its CRC check.
 - A separate local check on the 131-page Apple 820-01041-A schematic selected
   the circuit pages for U7000 (68), U9500 (92), and U7100 (69), with no renderer
   errors. U7000 also occurs in the component table on page 3 and the block

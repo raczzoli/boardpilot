@@ -102,7 +102,15 @@ test('Browse opens a board/PDF pair and preserves its association and repair not
   await pdfReady();
   expect((await state()).pdfPath).toBe(pdfPath);
 
+  // The same files keep the same board ID and indexed-page text. Wait for the
+  // replacement PDF instance before opening a menu in its newly mounted pane.
+  const previousPdf = await page.evaluateHandle(() => (window as unknown as { boardloupe: { workbench: { get(): WorkbenchState } } }).boardloupe.workbench.get().pdf);
   await pick([boardPath, pdfPath]);
+  await page.waitForFunction((previous) => {
+    const pdf = (window as unknown as { boardloupe: { workbench: { get(): WorkbenchState } } }).boardloupe.workbench.get().pdf;
+    return pdf !== null && pdf !== previous;
+  }, previousPdf);
+  await previousPdf.dispose();
   await ready(); await pdfReady();
   expect((await state()).boardId).toBe(paired.boardId);
   await page.getByRole('button', { name: 'PDF options', exact: true }).click();
